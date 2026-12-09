@@ -3,7 +3,7 @@ import { buildDemoAnalysis } from "@/lib/demo-analysis";
 import type { AnalyzePayload, AnalyzeResponse, TeamJudgeScore } from "@/lib/types";
 
 export const runtime = "nodejs";
-export const maxDuration = 120;
+export const maxDuration = 60;
 
 const DEMO_NOTICE =
   "API 키가 없어 규칙 기반 데모 분석을 반환했습니다. .env.local에 ANTHROPIC_API_KEY를 넣거나 분석 설정에서 키를 직접 입력하면 클로드 분석을 사용할 수 있습니다.";

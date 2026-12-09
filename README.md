@@ -142,7 +142,7 @@ lib/
 1. Vercel에서 **Add New Project** 를 누르고 이 저장소를 선택합니다.
 2. Framework Preset 은 Next.js 그대로 두고 Build Command 와 Output Directory 도 기본값을 씁니다.
 3. **Settings > Environment Variables** 에 `ANTHROPIC_API_KEY` 를 추가합니다. 모델을 바꾸려면 `ANTHROPIC_MODEL` 도 넣습니다.
-4. Deploy 를 누릅니다. `/api/analyze` 는 Node.js 런타임이고 최대 실행 시간은 120초입니다.
+4. Deploy 를 누릅니다. `/api/analyze` 는 Node.js 런타임이고 최대 실행 시간은 60초입니다.
 
 키 없이 배포해도 데모 모드로 동작하므로, 먼저 화면을 공개하고 키를 나중에 넣어도 됩니다.
 

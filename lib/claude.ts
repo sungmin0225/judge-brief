@@ -255,7 +255,7 @@ export async function analyzeWithClaude(
     },
     body: JSON.stringify({
       model,
-      max_tokens: 8000,
+      max_tokens: 7000,
       temperature: 0.3,
       system: SYSTEM_PROMPT,
       tools: [
@@ -268,7 +268,7 @@ export async function analyzeWithClaude(
       tool_choice: { type: "tool", name: "submit_brief" },
       messages: [{ role: "user", content: buildUserPrompt(payload) }],
     }),
-    signal: AbortSignal.timeout(110_000),
+    signal: AbortSignal.timeout(55_000),
   });
 
   const text = await response.text();
