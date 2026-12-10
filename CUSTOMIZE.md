@@ -24,10 +24,10 @@
 | 8 | `app/page.tsx` | `SiteHeader`, `SiteFooter` | 화면 브랜드명, 버전 표기, 개인 저장소 링크, 푸터 문구 |
 | 9 | `components/JudgeBriefApp.tsx` | 기본 제목 `"해커톤 본선 심사"` | 브리프 제목 기본값 |
 | 10 | `app/globals.css` | `--color-brand`, `--color-brand-ink`, `--color-brand-soft` | 대표 색 |
-| 11 | `next.config.ts` | 보안 헤더 | 이 저장소에는 아직 없다. 배포 전에 추가 |
+| 11 | `next.config.ts` | 보안 헤더 | 전체 경로에 기본 적용됨. 그대로 두고 배포 후 확인 |
 | 12 | `.env.example` | 환경변수 목록 | 서버 키와 모델 |
 
-이 모듈만 다른 세 모듈과 달리 `noindex` 설정이 없고 `app/robots.ts`도 없습니다. 7장을 먼저 처리하세요.
+다른 세 모듈과 같이 `noindex` 설정과 `app/robots.ts`가 기본 적용되어 있습니다. 내용은 7장에서 확인합니다.
 
 ---
 
@@ -131,50 +131,18 @@ export const metadata: Metadata = {
 
 ---
 
-## 7. 보안 설정 (다른 모듈과 다른 부분)
+## 7. 보안 설정
 
-이 저장소의 `next.config.ts`에는 보안 헤더가 없고, `app/robots.ts`도 없습니다. 공개 배포 전에 아래를 추가합니다.
+`next.config.ts`, `app/robots.ts`, `app/layout.tsx`의 `metadata.robots`에 기본 보안 설정이 들어 있습니다. 다른 세 모듈과 같은 상태이므로 행사를 복제해도 그대로 두고 9장의 배포 후 확인만 합니다.
 
-`next.config.ts`:
+`next.config.ts`는 모든 경로에 아래 네 가지 헤더를 겁니다.
 
-```ts
-import type { NextConfig } from "next";
+- `X-Frame-Options: DENY` 로 다른 사이트가 화면을 감싸지 못하게 합니다.
+- `Referrer-Policy: same-origin` 으로 외부 사이트에 주소 정보를 넘기지 않습니다.
+- `X-Content-Type-Options: nosniff` 로 브라우저가 파일 형식을 임의로 해석하지 않게 합니다.
+- `X-Robots-Tag: noindex, nofollow` 로 검색엔진에 노출하지 않습니다.
 
-const nextConfig: NextConfig = {
-  reactStrictMode: true,
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "X-Frame-Options", value: "DENY" },
-          { key: "Referrer-Policy", value: "same-origin" },
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Robots-Tag", value: "noindex, nofollow" },
-        ],
-      },
-      {
-        source: "/api/:path*",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
-    ];
-  },
-};
-
-export default nextConfig;
-```
-
-`app/robots.ts`:
-
-```ts
-import type { MetadataRoute } from "next";
-
-export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: [{ userAgent: "*", disallow: "/" }],
-  };
-}
-```
+`app/robots.ts`는 `disallow: "/"`로 모든 경로의 수집을 막고, `app/layout.tsx`의 `metadata.robots`는 `index: false, follow: false`입니다. 세 곳이 같은 방향으로 맞춰져 있으니 하나만 지우면 노출이 다시 열립니다. 행사를 공개용으로 바꿀 때가 아니면 손대지 않습니다.
 
 이 모듈은 운영자 로그인이 없습니다. 화면을 아는 사람은 누구나 점수 표를 올릴 수 있으므로, 실제 심사 데이터로 쓰려면 아래 중 하나를 택합니다.
 
