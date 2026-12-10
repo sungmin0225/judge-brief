@@ -96,7 +96,7 @@ export type Analysis = {
   emails: FeedbackEmail[];
 };
 
-export type AnalyzeMode = "claude" | "demo";
+export type AnalyzeMode = "claude" | "claude-pro" | "demo";
 
 export type AnalyzeResponse = {
   mode: AnalyzeMode;

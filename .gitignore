@@ -22,6 +22,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# test output
+/.test-build
+
 # env files
 .env
 .env*.local

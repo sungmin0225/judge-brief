@@ -4,8 +4,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { parseScoreTable } from "@/lib/parse";
 import { aggregateRows, formatScore } from "@/lib/scoring";
 import { EXAMPLE_TABLE, SAMPLE_CSV, SAMPLE_TITLE } from "@/lib/sample-data";
-import type { AnalyzePayload, AnalyzeResponse } from "@/lib/types";
+import type { Analysis, AnalyzePayload, AnalyzeResponse } from "@/lib/types";
 import { BriefTabs } from "./BriefTabs";
+import { ClaudeProPanel } from "./ClaudeProPanel";
 import { DataInputPanel, type ParseStatus } from "./DataInputPanel";
 import { JudgeTable, RankingTable, StatCards } from "./Overview";
 import { TeamCards } from "./TeamCards";
@@ -68,6 +69,32 @@ export function JudgeBriefApp() {
 
   const aggregation = status.kind === "ok" ? status.aggregation : null;
 
+  /** 클로드 Pro 프롬프트와 API 요청이 같은 입력을 쓰도록 한 곳에서 만듭니다. */
+  const payload = useMemo<AnalyzePayload | null>(() => {
+    if (!aggregation) return null;
+    return {
+      title: title.trim() || "해커톤 본선 심사",
+      scale: aggregation.scale,
+      thresholds: aggregation.thresholds,
+      judgeNames: aggregation.judgeNames,
+      teams: aggregation.teams.map((team) => ({
+        team: team.team,
+        rank: team.rank,
+        average: team.average,
+        total: team.total,
+        min: team.min,
+        max: team.max,
+        range: team.range,
+        stdev: team.stdev,
+        deviation: team.deviation,
+        judgeCount: team.judgeCount,
+        scores: team.scores,
+      })),
+      judges: aggregation.judges,
+      overall: aggregation.overall,
+    };
+  }, [aggregation, title]);
+
   const resetResult = () => {
     setResult(null);
     setAnalyzeError(null);
@@ -108,30 +135,12 @@ export function JudgeBriefApp() {
 
   const runAnalyze = useCallback(
     async (demo = false) => {
-      if (!aggregation) return;
+      if (!payload) return;
       setAnalyzing(true);
       setAnalyzeError(null);
       try {
-        const payload: AnalyzePayload = {
-          title: title.trim() || "해커톤 본선 심사",
-          scale: aggregation.scale,
-          thresholds: aggregation.thresholds,
-          judgeNames: aggregation.judgeNames,
-          teams: aggregation.teams.map((team) => ({
-            team: team.team,
-            rank: team.rank,
-            average: team.average,
-            total: team.total,
-            min: team.min,
-            max: team.max,
-            range: team.range,
-            stdev: team.stdev,
-            deviation: team.deviation,
-            judgeCount: team.judgeCount,
-            scores: team.scores,
-          })),
-          judges: aggregation.judges,
-          overall: aggregation.overall,
+        const body: AnalyzePayload = {
+          ...payload,
           demo,
           apiKey: apiKey.trim() ? apiKey.trim() : undefined,
         };
@@ -139,7 +148,7 @@ export function JudgeBriefApp() {
         const response = await fetch("/api/analyze", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify(payload),
+          body: JSON.stringify(body),
         });
 
         const data = (await response.json()) as AnalyzeResponse & { error?: string };
@@ -159,15 +168,32 @@ export function JudgeBriefApp() {
         setAnalyzing(false);
       }
     },
-    [aggregation, apiKey, title],
+    [payload, apiKey],
   );
+
+  /** 클로드 Pro 답변을 붙여넣어 받은 결과를 대시보드에 반영합니다. */
+  const handleApplyPro = useCallback((analysis: Analysis, warnings: string[]) => {
+    setAnalyzeError(null);
+    setResult({
+      mode: "claude-pro",
+      model: "",
+      notice:
+        warnings.length > 0
+          ? `${warnings.join(" ")} 빠진 항목은 집계 값으로 다시 쓴 규칙 기반 문장입니다.`
+          : undefined,
+      analysis,
+    });
+    window.setTimeout(() => {
+      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+  }, []);
 
   const hasServerKey = serverStatus?.serverKeyConfigured ?? false;
   const modeLabel = hasServerKey
     ? "서버 키 연결됨"
     : apiKey.trim()
       ? "브라우저 키 사용"
-      : "키 없음, 데모 가능";
+      : "Pro 복붙 사용 가능";
 
   return (
     <div>
@@ -178,7 +204,7 @@ export function JudgeBriefApp() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-3 py-1 text-[11px] font-medium text-slate-600 backdrop-blur">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                클로드 API 연동 / Next.js 16
+                클로드 API / 클로드 Pro 복붙 지원
               </div>
               <h1 className="mt-5 text-[2.1rem] leading-[1.22] font-semibold tracking-tight sm:text-[2.9rem]">
                 심사 점수는 표로,
@@ -188,6 +214,10 @@ export function JudgeBriefApp() {
               <p className="mt-5 max-w-xl text-[14.5px] leading-7 text-slate-600">
                 해커톤 심사 표를 올리면 팀별 집계와 순위, 심사위원 간 편차 점검을 바로 계산합니다.
                 이어서 클로드가 총평, 수상 사유서, 참가팀 피드백 메일 초안까지 작성합니다.
+              </p>
+              <p className="mt-2.5 max-w-xl text-[13px] leading-7 text-slate-600">
+                API 키가 없어도 됩니다. 클로드 Pro 구독 중이라면 프롬프트를 복사해 붙여넣고, 받은
+                답변을 다시 붙여넣는 방식으로 바로 쓸 수 있습니다.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <button
@@ -212,6 +242,7 @@ export function JudgeBriefApp() {
               <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[11.5px] text-slate-500">
                 <span>CSV 업로드 / 표 붙여넣기</span>
                 <span>편차 자동 점검</span>
+                <span>클로드 Pro 붙여넣기 지원</span>
                 <span>수상 사유서와 메일 초안</span>
               </div>
             </div>
@@ -276,18 +307,25 @@ export function JudgeBriefApp() {
               <div className="flex items-center justify-between">
                 <div>
                   <div className="text-[11px] font-semibold tracking-[0.14em] text-brand">STEP 2</div>
-                  <h2 className="mt-1 text-base font-semibold tracking-tight">브리프 생성</h2>
+                  <h2 className="mt-1 text-base font-semibold tracking-tight">브리프 만들기</h2>
                 </div>
                 <Badge tone={hasServerKey || apiKey.trim() ? "brand" : "neutral"}>{modeLabel}</Badge>
               </div>
 
               <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
-                {hasServerKey
-                  ? "서버에 연결된 키로 클로드가 분석합니다."
-                  : "서버 키가 없으면 아래에 키를 넣거나, 데모 분석으로 결과를 미리 볼 수 있습니다."}
+                API 키가 없어도 클로드 Pro 구독만으로 브리프를 만들 수 있습니다. 키가 있으면 아래에서
+                한 번에 생성해도 됩니다.
               </p>
 
-              <details className="group mt-3 rounded-lg border border-line/80">
+              <ClaudeProPanel payload={payload} onApply={handleApplyPro} />
+
+              <div className="mt-4 border-t border-line/80 pt-3">
+                <div className="text-[11px] font-semibold tracking-wide text-slate-500">
+                  API 키로 바로 생성
+                </div>
+              </div>
+
+              <details className="group mt-2 rounded-lg border border-line/80">
                 <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-[11.5px] font-medium text-slate-600">
                   <span className="inline-flex items-center gap-1.5">
                     <IconKey className="h-3.5 w-3.5" />
@@ -401,8 +439,9 @@ export function JudgeBriefApp() {
                         브리프가 아직 없습니다.
                       </p>
                       <p className="mx-auto mt-1 max-w-md text-[12px] leading-relaxed text-muted">
-                        왼쪽에서 브리프 생성을 누르면 총평, 수상 사유서, 참가팀 피드백 메일 초안이
-                        이 자리에 나타납니다. 키가 없으면 데모 분석으로 먼저 확인해 보세요.
+                        왼쪽에서 클로드용 프롬프트를 복사해 claude.ai에 붙여넣고, 받은 답변을 다시
+                        넣으면 총평, 수상 사유서, 참가팀 피드백 메일 초안이 이 자리에 나타납니다.
+                        API 키가 있으면 한 번에 생성할 수도 있습니다.
                       </p>
                     </div>
                   )}
@@ -423,7 +462,7 @@ export function JudgeBriefApp() {
                   {[
                     { step: "01", title: "표 넣기", body: "CSV 파일, 엑셀 복사, 구글 시트 붙여넣기 모두 됩니다." },
                     { step: "02", title: "자동 집계", body: "평균과 순위, 심사위원 편차를 즉시 계산합니다." },
-                    { step: "03", title: "브리프 생성", body: "총평, 사유서, 메일 초안을 클로드가 작성합니다." },
+                    { step: "03", title: "브리프 생성", body: "클로드 Pro에 프롬프트를 넣거나 API 키로 총평, 사유서, 메일 초안을 만듭니다." },
                   ].map((item) => (
                     <div key={item.step} className="rounded-xl border border-line bg-slate-50/60 p-3.5">
                       <div className="text-[10.5px] font-semibold tracking-widest text-brand">{item.step}</div>

@@ -13,6 +13,13 @@ function timestamp(): string {
   }).format(new Date());
 }
 
+/** 화면 배지와 브리프 머리말에 같은 분석 방식 이름을 씁니다. */
+export function describeMode(mode: AnalyzeMode, model: string): string {
+  if (mode === "claude") return `클로드 API (${model})`;
+  if (mode === "claude-pro") return `클로드 Pro 붙여넣기 응답${model ? ` (${model})` : ""}`;
+  return "규칙 기반 데모 분석";
+}
+
 export function buildBriefMarkdown(input: {
   title: string;
   aggregation: Aggregation;
@@ -27,7 +34,7 @@ export function buildBriefMarkdown(input: {
   lines.push("");
   lines.push(`- 생성 시각: ${timestamp()}`);
   lines.push(
-    `- 분석 방식: ${mode === "claude" ? `클로드 API (${model})` : "규칙 기반 데모 분석"}`,
+    `- 분석 방식: ${describeMode(mode, model)}`,
   );
   lines.push(
     `- 편차 기준: 점수 폭 ${formatScore(aggregation.thresholds.range)}점 이상 또는 표준편차 ${formatScore(aggregation.thresholds.stdev)}점 이상 (${aggregation.scale}점 만점 기준)`,

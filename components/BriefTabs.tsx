@@ -53,8 +53,8 @@ export function BriefTabs({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
         <div className="flex items-center gap-2">
           <h2 className="text-sm font-semibold tracking-tight">심사 브리프</h2>
-          <Badge tone={mode === "claude" ? "brand" : "neutral"}>
-            {mode === "claude" ? `클로드 ${model}` : "규칙 기반 데모"}
+          <Badge tone={mode === "demo" ? "neutral" : "brand"}>
+            {mode === "claude" ? `클로드 ${model}` : mode === "claude-pro" ? "클로드 Pro 응답" : "규칙 기반 데모"}
           </Badge>
         </div>
         <div className="flex items-center gap-2">

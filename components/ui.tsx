@@ -67,12 +67,14 @@ export function CopyButton({
   copiedLabel = "복사했습니다",
   className = "",
   variant = "ghost",
+  disabled = false,
 }: {
   text: string;
   label?: string;
   copiedLabel?: string;
   className?: string;
   variant?: "ghost" | "solid" | "outline";
+  disabled?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -102,7 +104,8 @@ export function CopyButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${variants[variant]} ${className}`}
+      disabled={disabled}
+      className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${className}`}
       aria-live="polite"
     >
       {copied ? <IconCheck className="h-3.5 w-3.5" /> : <IconCopy className="h-3.5 w-3.5" />}

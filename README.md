@@ -1,15 +1,17 @@
 # JudgeBrief
 
 해커톤 심사 점수 표를 올리면 **팀별 집계, 심사위원 편차 점검, 발표용 브리프**까지 만들어 주는 심사 운영 도구입니다.
-총평, 수상 사유서, 사회자 멘트, 참가팀 피드백 메일 초안은 클로드 API가 작성합니다.
+총평, 수상 사유서, 사회자 멘트, 참가팀 피드백 메일 초안은 클로드가 작성합니다.
+API 키가 없어도 **클로드 Pro 구독만으로** 쓸 수 있습니다. 프롬프트를 복사해 claude.ai에 붙여넣고, 받은 답변을 다시 붙여넣으면 대시보드가 완성됩니다.
 
 - 입력: CSV 파일 업로드, 엑셀/구글 시트 표 붙여넣기(탭 또는 쉼표 구분), 샘플 데이터 원클릭
 - 집계: 팀별 총점, 평균, 순위, 최저/최고, 점수 폭, 표준편차, 심사위원 성향
 - 점검: 심사위원 간 편차가 큰 팀 자동 하이라이트
+- **클로드 Pro 연동(무료)**: 1단계 프롬프트 원클릭 복사와 claude.ai 바로가기, 2단계 답변 붙여넣기와 적용, 예시 응답 채우기
 - 생성: 전체 총평, 1~3위 시상 사유서와 사회자 멘트, 팀별 강점/보완점 3줄, 피드백 메일 초안
 - 내보내기: 팀별 카드, 메일 원클릭 복사, 전체 브리프 마크다운 복사 및 `.md` 저장
 
-기술 스택은 Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Claude Messages API입니다.
+기술 스택은 Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Claude API입니다.
 
 ## 미리보기
 
@@ -35,12 +37,13 @@ cp .env.example .env.local   # ANTHROPIC_API_KEY 를 채웁니다. 비워 두어
 npm run dev
 ```
 
-http://localhost:3000 에서 열립니다. 키가 없으면 화면에서 **샘플 데이터 / 키 없이 데모로 보기** 를 눌러 전체 흐름을 확인할 수 있습니다.
+http://localhost:3000 에서 열립니다. 키가 없어도 화면에서 **샘플 데이터 / 클로드 Pro 복붙 / 키 없이 데모로 보기** 를 눌러 전체 흐름을 확인할 수 있습니다.
 
 ```bash
 npm run build     # 프로덕션 빌드
 npm run lint      # ESLint
 npm run typecheck # tsc --noEmit
+npm test          # 프롬프트, 응답 파서, 집계 테스트 (node:test)
 ```
 
 ## 클로드 API 키 설정
@@ -52,6 +55,15 @@ npm run typecheck # tsc --noEmit
 3. 키가 없으면 규칙 기반 **데모 분석** 결과를 돌려주고, 화면 상단에 그 사실을 표시합니다.
 
 모델은 기본 `claude-sonnet-4-20250514` 이고, `ANTHROPIC_MODEL` 환경변수로 바꿀 수 있습니다.
+
+## 클로드 Pro 연동 (무료)
+
+클로드 Pro를 구독 중이면 API 키 없이도 브리프를 만들 수 있습니다. 화면의 STEP 2 카드에서 진행합니다.
+
+1. **프롬프트 복사**: 집계 점수, 순위, 편차 점검 결과와 채점 코멘트가 담긴 한국어 프롬프트를 원클릭으로 복사합니다. 옆의 **claude.ai 새 대화** 링크로 바로 이동할 수 있습니다. 프롬프트는 대시보드 스키마에 맞는 JSON 하나로만 답하도록 지시합니다.
+2. **답변 붙여넣기**: 클로드가 보낸 답변을 입력칸에 넣고 **대시보드에 적용** 을 누르면 오른쪽 결과가 채워집니다. 순수 JSON은 물론 json 코드블록이나 앞뒤 설명이 섞인 답변에서도 JSON만 꺼내 읽습니다.
+
+형식이 어긋나면 무엇을 고쳐야 하는지 안내 문구를 보여 주고, 응답에 빠진 팀이나 항목은 규칙 기반 결과로 채우고 그 사실을 브리프 상단에 표시합니다. **예시 응답 채우기** 로 구조를 먼저 확인해 볼 수도 있으며, 붙여넣은 답변은 브라우저에서만 읽고 서버로 보내지 않습니다.
 
 ## 표 형식
 
@@ -97,10 +109,15 @@ npm run typecheck # tsc --noEmit
   CSV/표 붙여넣기
     -> lib/parse.ts       구분자와 열 이름을 읽어 심사 기록으로 변환
     -> lib/scoring.ts     팀별 집계, 순위, 편차 판정, 심사위원 성향
-  POST /api/analyze (집계 요약 + 선택한 API 키)
-    -> lib/claude.ts      Anthropic Messages API 호출
-                          tools + tool_choice 로 JSON 스키마를 강제
-    -> lib/demo-analysis  키가 없거나 실패 시 규칙 기반 결과
+  브리프 만들기 (두 가지 길)
+    1) 클로드 Pro 복붙 (API 키 없음)
+       lib/claude-pro.ts   프롬프트 생성, 붙여넣은 응답에서 JSON 추출, 정규화
+    2) POST /api/analyze (집계 요약 + 선택한 API 키)
+       lib/claude.ts       Anthropic Messages API 호출
+                           tools + tool_choice 로 JSON 스키마를 강제
+    공통
+       lib/brief-prompt.ts 지침, JSON 스키마, 집계 요약
+       lib/demo-analysis  키가 없거나 실패, 응답이 빈쪽일 때 규칙 기반 결과
   결과 대시보드
     -> lib/markdown.ts    전체 브리프를 마크다운으로 조립
 ```
@@ -108,6 +125,7 @@ npm run typecheck # tsc --noEmit
 설계에서 신경 쓴 부분입니다.
 
 - **구조화 응답**: 자유 텍스트를 파싱하지 않고 `tool_choice` 로 `submit_brief` 도구를 강제해 스키마에 맞는 JSON을 받습니다. 그래도 비어 있는 항목은 규칙 기반 결과로 채워 화면이 깨지지 않게 했습니다.
+- **키 없이도 같은 결과**: 클로드 Pro 경로는 API 경로와 같은 지침, 같은 JSON 스키마, 같은 정규화 함수를 씁니다. 붙여넣은 응답 파서는 코드블록, 앞뒤 설명, 문자열 속 중괄호까지 구분해 JSON만 꺼내고, 남은 항목은 규칙 기반 결과로 채운 뒤 화면에 알립니다.
 - **키가 없어도 끝까지 동작**: 데모 모드는 가짜 문장을 만들지 않고, 실제 집계값(평균, 최저, 최고, 점수 폭)과 코멘트를 문장으로 바꿉니다. 데모라는 사실은 배지와 안내 문구로 항상 표시합니다.
 - **한국어 문장 처리**: 팀 이름 받침에 따라 조사를 골라 `팀 루프는`, `팀 백지는`처럼 씁니다. 가운뎃점은 UI, 샘플, 문서 어디에도 쓰지 않았습니다.
 - **클라이언트 집계**: 표를 바꿀 때마다 서버를 부르지 않고 브라우저에서 바로 다시 계산합니다. API 호출은 브리프를 만들 때 한 번입니다.
@@ -120,7 +138,8 @@ app/
   globals.css              테마 토큰과 배경 패턴
   api/analyze/route.ts     POST 분석, GET 서버 키 상태
 components/
-  JudgeBriefApp.tsx        화면 상태와 분석 요청
+  JudgeBriefApp.tsx        화면 상태와 분석 요청, 클로드 Pro 결과 반영
+  ClaudeProPanel.tsx       클로드 Pro 프롬프트 복사, 답변 붙여넣기와 적용
   DataInputPanel.tsx       파일 업로드, 붙여넣기, 샘플, 표 형식 안내
   Overview.tsx             요약 카드, 순위표, 심사위원 성향
   TeamCards.tsx            팀별 카드와 편차 배지
@@ -129,12 +148,18 @@ components/
 lib/
   parse.ts                 CSV/TSV 파서와 열 매핑
   scoring.ts               집계와 편차 판정
-  claude.ts                Anthropic 호출, 프롬프트, 응답 정규화
+  brief-prompt.ts          클로드 지침, JSON 스키마, 집계 요약 (API와 Pro 공용)
+  claude.ts                Anthropic 호출, 응답 정규화
+  claude-pro.ts            클로드 Pro 프롬프트 생성, 응답 JSON 추출과 파싱
   demo-analysis.ts         규칙 기반 분석
   markdown.ts              브리프 마크다운
   korean.ts                받침에 맞춘 조사
   sample-data.ts           가상 샘플 데이터
   types.ts                 공용 타입
+tests/
+  claude-pro.test.ts       프롬프트, 응답 추출(코드블록, 설명 섞임, 형식 오류), 정규화
+  aggregation.test.ts      파서와 집계 기준
+tsconfig.test.json         테스트용 컴파일 설정 (node:test 로 실행)
 ```
 
 ## Vercel 배포
@@ -144,13 +169,14 @@ lib/
 3. **Settings > Environment Variables** 에 `ANTHROPIC_API_KEY` 를 추가합니다. 모델을 바꾸려면 `ANTHROPIC_MODEL` 도 넣습니다.
 4. Deploy 를 누릅니다. `/api/analyze` 는 Node.js 런타임이고 최대 실행 시간은 60초입니다.
 
-키 없이 배포해도 데모 모드로 동작하므로, 먼저 화면을 공개하고 키를 나중에 넣어도 됩니다.
+키 없이 배포해도 클로드 Pro 복붙과 데모 모드로 동작하므로, 먼저 화면을 공개하고 키를 나중에 넣어도 됩니다.
 
 ## 검증한 것
 
 - `npm run build` 성공 (Next.js 16.5.1, 타입 검사 포함)
 - `npm run lint`, `npm run typecheck` 오류 없음
-- 파서/집계 단위 확인: 샘플 24건에서 6팀 순위와 편차 2팀이 기대값과 일치, 넓은 형식 9건, 탭 구분, `88점` 표기, 중복 행 경고, 잘못된 표 오류 메시지, 5점 척도 기준, 채점자 1명 팀 경고
+- `npm test` 22건 통과: 프롬프트에 팀/심사위원/스키마 포함, 순수 JSON/코드블록/설명 섞인 응답 추출, 문자열 속 중괄호, 배열 응답, 빈 입력과 형식 오류 안내, 빠진 팀 채우기와 안내 문구, 예시 응답 왕복 일치, 가운뎃점 제거
+- 파서/집계 단위 확인: 샘플 24건에서 6팀 순위와 편차 2팀이 기대값과 일치, 넓은 형식 4건, `88점` 표기, 팀 열 누락 오류 메시지
 - API: 키가 없을 때 데모 결과 반환(200), 빈 요청 400, 잘못된 키 401 안내 메시지
 - 브리프 마크다운 생성과 파일명, 가운뎃점 미사용 확인
 
