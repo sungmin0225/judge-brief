@@ -88,7 +88,7 @@ export function ClaudeProPanel({
 
       <div className="mt-3.5">
         <div className="mb-1.5 flex items-center gap-1.5 text-[10.5px] font-semibold tracking-wide text-slate-500">
-          <span className="grid h-4 w-4 place-items-center rounded-full bg-brand text-[9px] font-bold text-white">
+          <span className="grid h-4 w-4 place-items-center rounded-full bg-ink text-[9px] font-bold text-white">
             1
           </span>
           프롬프트 복사
@@ -105,7 +105,7 @@ export function ClaudeProPanel({
             href={CLAUDE_NEW_CHAT_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-lg border border-line bg-white px-2.5 py-2 text-[11.5px] font-medium text-slate-700 transition hover:bg-slate-50"
+            className="btn btn-ghost px-2.5 py-2 text-[11.5px]"
           >
             claude.ai 새 대화
             <IconArrow className="h-3.5 w-3.5" />
@@ -128,7 +128,7 @@ export function ClaudeProPanel({
 
       <div className="mt-3.5 border-t border-brand/15 pt-3">
         <div className="mb-1.5 flex items-center gap-1.5 text-[10.5px] font-semibold tracking-wide text-slate-500">
-          <span className="grid h-4 w-4 place-items-center rounded-full bg-brand text-[9px] font-bold text-white">
+          <span className="grid h-4 w-4 place-items-center rounded-full bg-ink text-[9px] font-bold text-white">
             2
           </span>
           답변 붙여넣기
@@ -148,7 +148,7 @@ export function ClaudeProPanel({
           <button
             type="button"
             onClick={handleApply}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-[11.5px] font-semibold text-white transition hover:bg-brand-ink"
+            className="btn btn-primary px-3 py-2 text-[11.5px]"
           >
             <IconCheck className="h-3.5 w-3.5" />
             대시보드에 적용
@@ -157,7 +157,7 @@ export function ClaudeProPanel({
             type="button"
             onClick={fillExample}
             disabled={!payload}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-2 text-[11px] font-medium text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+            className="btn btn-ghost px-2.5 py-2 text-[11px]"
           >
             예시 응답 채우기
           </button>

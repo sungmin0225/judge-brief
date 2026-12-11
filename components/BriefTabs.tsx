@@ -51,7 +51,7 @@ export function BriefTabs({
   return (
     <section className="overflow-hidden rounded-2xl border border-line bg-surface">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2">
           <h2 className="text-sm font-semibold tracking-tight">심사 브리프</h2>
           <Badge tone={mode === "demo" ? "neutral" : "brand"}>
             {mode === "claude" ? `클로드 ${model}` : mode === "claude-pro" ? "클로드 Pro 응답" : "규칙 기반 데모"}
@@ -62,7 +62,7 @@ export function BriefTabs({
           <button
             type="button"
             onClick={downloadMarkdown}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50"
+            className="btn btn-ghost px-3 py-1.5 text-xs"
           >
             <IconDownload className="h-3.5 w-3.5" />
             .md 저장
@@ -77,22 +77,18 @@ export function BriefTabs({
         </div>
       ) : null}
 
-      <div className="border-b border-line px-2">
-        <div className="flex gap-1 overflow-x-auto">
+      <div className="border-b border-line px-4 py-2.5">
+        <div className="pillbar" role="tablist" aria-label="심사 브리프 항목">
           {TABS.map((item) => (
             <button
               key={item}
               type="button"
               onClick={() => setTab(item)}
-              className={`relative shrink-0 px-3 py-2.5 text-[12.5px] font-medium transition-colors ${
-                tab === item ? "text-brand-ink" : "text-muted hover:text-slate-700"
-              }`}
-              aria-pressed={tab === item}
+              role="tab"
+              aria-selected={tab === item}
+              className={`pill ${tab === item ? "is-active" : ""}`}
             >
               {item}
-              {tab === item ? (
-                <span className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-brand" />
-              ) : null}
             </button>
           ))}
         </div>
@@ -234,7 +230,8 @@ export function BriefTabs({
                   key={email.team}
                   type="button"
                   onClick={() => setEmailTeam(email.team)}
-                  className={`shrink-0 rounded-lg px-2.5 py-1.5 text-left text-[12px] transition ${
+                  aria-pressed={activeEmail?.team === email.team}
+                  className={`shrink-0 rounded-full px-3 py-1.5 text-left text-[12px] transition ${
                     activeEmail?.team === email.team
                       ? "bg-brand-soft font-semibold text-brand-ink"
                       : "text-slate-600 hover:bg-slate-50"

@@ -52,7 +52,7 @@ export function DataInputPanel({
   };
 
   return (
-    <section className="rounded-2xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(20,22,31,0.04)]">
+    <section className="rounded-2xl border border-line bg-surface/95 p-5 backdrop-blur">
       <div className="mb-4 flex items-center justify-between">
         <div>
           <div className="text-[11px] font-semibold tracking-[0.14em] text-brand">STEP 1</div>
@@ -126,7 +126,7 @@ export function DataInputPanel({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+          className="btn btn-ghost px-3 py-1.5 text-xs"
         >
           <IconUpload className="h-3.5 w-3.5" />
           파일 선택
@@ -134,7 +134,7 @@ export function DataInputPanel({
         <button
           type="button"
           onClick={onLoadSample}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-medium text-white transition hover:bg-brand-ink"
+          className="btn btn-primary px-3 py-1.5 text-xs"
         >
           <IconSparkle className="h-3.5 w-3.5" />
           샘플 데이터

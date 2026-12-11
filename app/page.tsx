@@ -3,7 +3,7 @@ import { IconGithub } from "@/components/icons";
 
 function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-white/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-white/50 bg-white/70 backdrop-blur-xl">
       <div className="mx-auto flex h-15 max-w-7xl items-center justify-between px-5 sm:px-6">
         <div className="flex items-center gap-2.5">
           <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-ink text-white">
@@ -24,7 +24,7 @@ function SiteHeader() {
             href="https://github.com/sungmin0225/judge-brief"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1.5 text-[11.5px] font-medium text-slate-600 transition hover:bg-slate-50"
+            className="btn btn-ghost px-2.5 py-1.5 text-[11.5px]"
           >
             <IconGithub className="h-3.5 w-3.5" />
             GitHub
@@ -37,7 +37,7 @@ function SiteHeader() {
 
 function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-white">
+    <footer className="mt-4 border-t border-white/50 bg-white/60 backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-8 text-[11.5px] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>
           JudgeBrief는 해커톤 운영자를 위한 심사 브리프 도구입니다. 화면의 샘플 데이터는 모두

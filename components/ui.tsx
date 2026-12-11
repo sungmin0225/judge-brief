@@ -14,15 +14,13 @@ export function Badge({
   className?: string;
 }) {
   const tones: Record<string, string> = {
-    neutral: "bg-slate-100 text-slate-600 ring-slate-200",
-    brand: "bg-brand-soft text-brand-ink ring-indigo-200",
-    warn: "bg-warn-soft text-warn ring-amber-200",
-    success: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+    neutral: "badge-neutral",
+    brand: "badge-brand",
+    warn: "badge-warn",
+    success: "badge-success",
   };
   return (
-    <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset ${tones[tone]} ${className}`}
-    >
+    <span className={`badge ${tones[tone]} ${className}`}>
       {children}
     </span>
   );
@@ -30,11 +28,11 @@ export function Badge({
 
 export function RankBadge({ rank, className = "" }: { rank: number; className?: string }) {
   const tones: Record<number, string> = {
-    1: "bg-amber-100 text-amber-800 ring-amber-300",
-    2: "bg-slate-100 text-slate-700 ring-slate-300",
-    3: "bg-orange-100 text-orange-800 ring-orange-300",
+    1: "bg-ink text-white ring-ink",
+    2: "bg-brand-soft text-brand-ink ring-brand/30",
+    3: "bg-soft text-muted ring-line",
   };
-  const tone = tones[rank] ?? "bg-white text-slate-500 ring-slate-200";
+  const tone = tones[rank] ?? "bg-white text-slate-500 ring-line";
   return (
     <span
       className={`tnum inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-semibold ring-1 ring-inset ${tone} ${className}`}
@@ -95,9 +93,9 @@ export function CopyButton({
   }, [text]);
 
   const variants: Record<string, string> = {
-    ghost: "border border-line bg-white text-slate-600 hover:bg-slate-50",
-    outline: "border border-brand/30 bg-brand-soft text-brand-ink hover:bg-indigo-100",
-    solid: "bg-ink text-white hover:bg-slate-800",
+    ghost: "border border-line bg-white text-ink-2 hover:bg-soft",
+    outline: "border border-brand/25 bg-brand-soft text-brand-ink hover:bg-indigo-100",
+    solid: "bg-ink text-white hover:bg-ink-2",
   };
 
   return (

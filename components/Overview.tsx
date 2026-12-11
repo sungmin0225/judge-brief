@@ -6,58 +6,64 @@ import { IconAlert } from "./icons";
 import { Badge, RankBadge, ScoreStrip } from "./ui";
 
 export function StatCards({ aggregation }: { aggregation: Aggregation }) {
+  const teamCount = Math.max(aggregation.overall.teamCount, 1);
+  const judgeCount = Math.max(aggregation.overall.judgeCount, 1);
+  const expectedRows = teamCount * judgeCount;
   const cards = [
     {
       label: "참가팀",
       value: `${aggregation.overall.teamCount}`,
       unit: "팀",
       hint: `심사위원 ${aggregation.overall.judgeCount}명 참여`,
+      percent: 100,
+      tone: "brand" as const,
     },
     {
       label: "전체 평균",
       value: formatScore(aggregation.overall.average),
       unit: "점",
       hint: `1위 ${formatScore(aggregation.overall.topAverage)}점 / 최하위 ${formatScore(aggregation.overall.bottomAverage)}점`,
+      percent: (aggregation.overall.average / Math.max(aggregation.scale, 1)) * 100,
+      tone: "brand" as const,
     },
     {
       label: "채점 기록",
       value: `${aggregation.overall.rowCount}`,
       unit: "건",
-      hint: `팀당 평균 ${formatScore(Math.round((aggregation.overall.rowCount / Math.max(aggregation.overall.teamCount, 1)) * 10) / 10)}건`,
+      hint: `받아야 할 점수 ${expectedRows}건 중`,
+      percent: (aggregation.overall.rowCount / expectedRows) * 100,
+      tone: "success" as const,
     },
     {
       label: "편차 주의",
       value: `${aggregation.deviationTeamCount}`,
       unit: "팀",
       hint: `기준: 폭 ${formatScore(aggregation.thresholds.range)}점 또는 표준편차 ${formatScore(aggregation.thresholds.stdev)}점`,
+      percent: (aggregation.deviationTeamCount / teamCount) * 100,
+      tone: "warn" as const,
       warn: aggregation.deviationTeamCount > 0,
     },
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+    <div className="kpi-grid">
       {cards.map((card) => (
-        <div
-          key={card.label}
-          className={`rounded-2xl border p-4 ${
-            card.warn ? "border-amber-200 bg-warn-soft" : "border-line bg-surface"
-          }`}
-        >
-          <div
-            className={`flex items-center gap-1 text-[11.5px] font-medium ${
-              card.warn ? "text-warn" : "text-muted"
-            }`}
-          >
+        <div key={card.label} className="kpi">
+          <div className={`kpi-label ${card.warn ? "text-warn" : ""}`}>
             {card.warn ? <IconAlert className="h-3.5 w-3.5" /> : null}
             {card.label}
           </div>
-          <div className="mt-1.5 flex items-baseline gap-1">
-            <span className="tnum text-[26px] leading-none font-semibold tracking-tight">
-              {card.value}
-            </span>
-            <span className="text-xs text-muted">{card.unit}</span>
+          <div>
+            <span className="kpi-value">{card.value}</span>
+            <span className="kpi-unit">{card.unit}</span>
           </div>
-          <div className="mt-2 text-[11px] leading-relaxed text-muted">{card.hint}</div>
+          <div className="mt-1 min-h-[2.4em] text-[11px] leading-relaxed text-muted">{card.hint}</div>
+          <div className="kpi-track">
+            <div
+              className={`kpi-fill ${card.tone === "warn" ? "is-warn" : card.tone === "success" ? "is-success" : ""}`}
+              style={{ width: `${Math.max(0, Math.min(100, card.percent))}%` }}
+            />
+          </div>
         </div>
       ))}
     </div>
@@ -86,7 +92,7 @@ function JudgeChips({ team }: { team: TeamAggregate }) {
 
 export function RankingTable({ aggregation }: { aggregation: Aggregation }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+      <div className="overflow-hidden rounded-2xl border border-line bg-surface">
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <div>
           <h2 className="text-sm font-semibold tracking-tight">최종 순위</h2>
@@ -94,9 +100,7 @@ export function RankingTable({ aggregation }: { aggregation: Aggregation }) {
             평균 점수 기준, 동점은 같은 순위로 표시합니다.
           </p>
         </div>
-        <span className="text-[11px] text-muted">
-          {aggregation.scale}점 만점
-        </span>
+        <span className="badge badge-neutral">{aggregation.scale}점 만점</span>
       </div>
 
       <div className="overflow-x-auto">

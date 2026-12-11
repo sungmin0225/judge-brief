@@ -197,12 +197,12 @@ export function JudgeBriefApp() {
 
   return (
     <div>
-      <section className="hero-glow relative overflow-hidden border-b border-line">
-        <div className="grid-pattern absolute inset-0 opacity-50" aria-hidden="true" />
-        <div className="relative mx-auto max-w-7xl px-5 pt-14 pb-12 sm:px-6 sm:pt-16">
+      <section className="hero-glow relative overflow-hidden border-b border-white/40">
+        <div className="grid-pattern absolute inset-0 opacity-40" aria-hidden="true" />
+        <div className="relative mx-auto max-w-7xl px-5 pt-12 pb-10 sm:px-6 sm:pt-14">
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-3 py-1 text-[11px] font-medium text-slate-600 backdrop-blur">
+              <div className="badge badge-neutral gap-2 px-3 py-1 text-[11px] backdrop-blur">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 클로드 API / 클로드 Pro 복붙 지원
               </div>
@@ -223,7 +223,7 @@ export function JudgeBriefApp() {
                 <button
                   type="button"
                   onClick={handleLoadSample}
-                  className="inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800"
+                  className="btn btn-primary"
                 >
                   <IconSparkle className="h-4 w-4" />
                   샘플 데이터로 체험하기
@@ -233,7 +233,7 @@ export function JudgeBriefApp() {
                   onClick={() =>
                     inputSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
                   }
-                  className="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                  className="btn btn-ghost"
                 >
                   내 CSV 넣기
                   <IconArrow className="h-4 w-4" />
@@ -248,7 +248,7 @@ export function JudgeBriefApp() {
             </div>
 
             <div className="hidden lg:block">
-              <div className="rotate-[0.6deg] rounded-2xl border border-line bg-white/90 p-4 shadow-[0_18px_50px_-24px_rgba(20,22,31,0.35)] backdrop-blur">
+              <div className="glass rotate-[0.6deg] p-4">
                 <div className="flex items-center justify-between border-b border-line pb-3">
                   <div>
                     <div className="text-[10.5px] font-medium text-slate-400">샘플 미리보기</div>
@@ -288,9 +288,12 @@ export function JudgeBriefApp() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-5 pb-20 sm:px-6">
+      <div className="mx-auto max-w-7xl px-5 pb-24 sm:px-6 lg:pb-16">
         <div className="grid items-start gap-6 pt-8 lg:grid-cols-12">
-          <div ref={inputSectionRef} className="space-y-4 lg:col-span-4 xl:col-span-3">
+          <div
+            ref={inputSectionRef}
+            className="scroll-mt-20 space-y-4 lg:sticky lg:top-20 lg:col-span-4 xl:col-span-3"
+          >
             <DataInputPanel
               rawText={rawText}
               fileName={fileName}
@@ -303,7 +306,7 @@ export function JudgeBriefApp() {
               onTitleChange={setTitle}
             />
 
-            <section className="rounded-2xl border border-line bg-surface p-5">
+            <section className="rounded-2xl border border-line bg-surface/95 p-5 backdrop-blur">
               <div className="flex items-center justify-between">
                 <div>
                   <div className="text-[11px] font-semibold tracking-[0.14em] text-brand">STEP 2</div>
@@ -352,7 +355,7 @@ export function JudgeBriefApp() {
                 type="button"
                 onClick={() => void runAnalyze(false)}
                 disabled={!aggregation || analyzing}
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-ink disabled:cursor-not-allowed disabled:bg-slate-300"
+                className="btn btn-primary mt-4 w-full"
               >
                 {analyzing ? <IconSpinner className="h-4 w-4" /> : <IconSparkle className="h-4 w-4" />}
                 {analyzing ? "브리프 작성 중" : "브리프 생성"}
@@ -361,7 +364,7 @@ export function JudgeBriefApp() {
                 type="button"
                 onClick={() => void runAnalyze(true)}
                 disabled={!aggregation || analyzing}
-                className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-2 text-[12.5px] font-medium text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="btn btn-ghost mt-2 w-full text-[12.5px]"
               >
                 키 없이 데모로 보기
               </button>
