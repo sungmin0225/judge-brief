@@ -81,13 +81,13 @@ export function ClaudeProPanel({
         <Badge tone="brand">API 키 불필요</Badge>
       </div>
 
-      <p className="mt-1.5 text-[11px] leading-relaxed text-slate-600">
+      <p className="mt-1.5 text-[11px] leading-relaxed text-stone-600">
         클로드 Pro 구독만 있으면 됩니다. 프롬프트를 복사해 claude.ai에 붙여넣고, 받은 답변을
         아래에 다시 붙여넣으면 대시보드가 완성됩니다.
       </p>
 
       <div className="mt-3.5">
-        <div className="mb-1.5 flex items-center gap-1.5 text-[10.5px] font-semibold tracking-wide text-slate-500">
+        <div className="mb-1.5 flex items-center gap-1.5 text-[10.5px] font-semibold tracking-wide text-stone-500">
           <span className="grid h-4 w-4 place-items-center rounded-full bg-ink text-[9px] font-bold text-white">
             1
           </span>
@@ -116,18 +116,18 @@ export function ClaudeProPanel({
           확인하세요.
         </p>
         <details className="group mt-1.5 rounded-lg border border-brand/15 bg-white/70">
-          <summary className="flex cursor-pointer list-none items-center justify-between px-2.5 py-1.5 text-[10.5px] font-medium text-slate-500">
+          <summary className="flex cursor-pointer list-none items-center justify-between px-2.5 py-1.5 text-[10.5px] font-medium text-stone-500">
             프롬프트 미리보기
-            <span className="tnum text-[10px] text-slate-400">{prompt.length.toLocaleString("ko-KR")}자</span>
+            <span className="tnum text-[10px] text-stone-400">{prompt.length.toLocaleString("ko-KR")}자</span>
           </summary>
-          <pre className="max-h-52 overflow-auto border-t border-brand/10 px-2.5 py-2 font-mono text-[10px] leading-relaxed whitespace-pre-wrap text-slate-600">
+          <pre className="max-h-52 overflow-auto border-t border-brand/10 px-2.5 py-2 font-mono text-[10px] leading-relaxed whitespace-pre-wrap text-stone-600">
             {prompt || "점수 표를 넣으면 프롬프트가 만들어집니다."}
           </pre>
         </details>
       </div>
 
       <div className="mt-3.5 border-t border-brand/15 pt-3">
-        <div className="mb-1.5 flex items-center gap-1.5 text-[10.5px] font-semibold tracking-wide text-slate-500">
+        <div className="mb-1.5 flex items-center gap-1.5 text-[10.5px] font-semibold tracking-wide text-stone-500">
           <span className="grid h-4 w-4 place-items-center rounded-full bg-ink text-[9px] font-bold text-white">
             2
           </span>
@@ -142,7 +142,7 @@ export function ClaudeProPanel({
           }}
           placeholder={PASTE_PLACEHOLDER}
           spellCheck={false}
-          className="h-32 w-full resize-y rounded-lg border border-line bg-white px-2.5 py-2 font-mono text-[11px] leading-relaxed text-slate-700 outline-none placeholder:font-sans placeholder:text-slate-400 focus:border-brand/50 focus:ring-2 focus:ring-brand/15"
+          className="h-32 w-full resize-y rounded-lg border border-line bg-white px-2.5 py-2 font-mono text-[11px] leading-relaxed text-stone-700 outline-none placeholder:font-sans placeholder:text-stone-400 focus:border-brand/50 focus:ring-2 focus:ring-brand/15"
         />
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
           <button
@@ -169,7 +169,7 @@ export function ClaudeProPanel({
                 setError(null);
                 setApplied(false);
               }}
-              className="px-1.5 py-2 text-[11px] font-medium text-muted transition hover:text-slate-700"
+              className="px-1.5 py-2 text-[11px] font-medium text-muted transition hover:text-stone-700"
             >
               지우기
             </button>
@@ -177,20 +177,20 @@ export function ClaudeProPanel({
         </div>
 
         {applied ? (
-          <p className="mt-2 flex items-center gap-1.5 text-[11px] font-medium text-emerald-700">
+          <p className="mt-2 flex items-center gap-1.5 text-[11px] font-medium text-[#1f1a1a]">
             <IconCheck className="h-3.5 w-3.5" />
             대시보드에 반영했습니다. 오른쪽 브리프를 확인하세요.
           </p>
         ) : null}
 
         {error ? (
-          <div className="mt-2 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-2">
-            <p className="flex items-start gap-1.5 text-[11px] font-medium leading-relaxed text-rose-700">
+          <div className="mt-2 rounded-lg border border-[#f0c4c4] bg-[#fbe9e9] px-2.5 py-2">
+            <p className="flex items-start gap-1.5 text-[11px] font-medium leading-relaxed text-[#991b1b]">
               <IconAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               {error.message}
             </p>
             {error.hint ? (
-              <p className="mt-1 pl-5 text-[10.5px] leading-relaxed text-rose-700/80">{error.hint}</p>
+              <p className="mt-1 pl-5 text-[10.5px] leading-relaxed text-[#991b1b]/80">{error.hint}</p>
             ) : null}
           </div>
         ) : null}

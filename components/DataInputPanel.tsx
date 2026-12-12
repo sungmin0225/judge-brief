@@ -67,7 +67,7 @@ export function DataInputPanel({
         )}
       </div>
 
-      <label className="block text-xs font-medium text-slate-600" htmlFor="event-title">
+      <label className="block text-xs font-medium text-stone-600" htmlFor="event-title">
         대회명
       </label>
       <input
@@ -79,7 +79,7 @@ export function DataInputPanel({
       />
 
       <div className="mt-4 flex items-center justify-between">
-        <label className="text-xs font-medium text-slate-600" htmlFor="score-table">
+        <label className="text-xs font-medium text-stone-600" htmlFor="score-table">
           점수 표 (CSV, TSV 붙여넣기)
         </label>
         {fileName ? (
@@ -104,7 +104,7 @@ export function DataInputPanel({
           onChange={(event) => onTextChange(event.target.value)}
           placeholder={PLACEHOLDER}
           spellCheck={false}
-          className="h-44 w-full resize-y rounded-xl bg-transparent px-3 py-2.5 font-mono text-[11.5px] leading-relaxed text-slate-700 outline-none placeholder:text-slate-300"
+          className="h-44 w-full resize-y rounded-xl bg-transparent px-3 py-2.5 font-mono text-[11.5px] leading-relaxed text-stone-700 outline-none placeholder:text-stone-300"
         />
       </div>
       <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
@@ -143,7 +143,7 @@ export function DataInputPanel({
           type="button"
           onClick={onClear}
           disabled={!rawText && !title}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted transition hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted transition hover:bg-stone-100 hover:text-stone-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <IconTrash className="h-3.5 w-3.5" />
           지우기
@@ -151,14 +151,14 @@ export function DataInputPanel({
       </div>
 
       {status.kind === "ok" ? (
-        <div className="mt-4 rounded-xl bg-slate-50 p-3">
-          <div className="tnum flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-700">
+        <div className="mt-4 rounded-xl bg-stone-50 p-3">
+          <div className="tnum flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-700">
             <span className="font-semibold">{status.aggregation.overall.rowCount}건</span>
-            <span className="text-slate-300">/</span>
+            <span className="text-stone-300">/</span>
             <span>{status.aggregation.overall.teamCount}개 팀</span>
-            <span className="text-slate-300">/</span>
+            <span className="text-stone-300">/</span>
             <span>심사위원 {status.aggregation.overall.judgeCount}명</span>
-            <span className="text-slate-300">/</span>
+            <span className="text-stone-300">/</span>
             <span>{status.aggregation.scale}점 기준</span>
           </div>
           {status.aggregation.warnings.length > 0 ? (
@@ -177,37 +177,37 @@ export function DataInputPanel({
       ) : null}
 
       {status.kind === "error" ? (
-        <div className="mt-4 rounded-xl border border-amber-200 bg-warn-soft p-3">
+        <div className="mt-4 rounded-xl border border-[#e7d3ae] bg-warn-soft p-3">
           <p className="text-xs font-medium text-warn">표를 읽지 못했습니다</p>
-          <p className="mt-1 text-[11.5px] leading-relaxed text-amber-900/80">{status.message}</p>
+          <p className="mt-1 text-[11.5px] leading-relaxed text-[#6b3a00]/80">{status.message}</p>
         </div>
       ) : null}
 
       <details className="group mt-4 rounded-xl border border-line/80 bg-white">
-        <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-[11.5px] font-medium text-slate-600">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-[11.5px] font-medium text-stone-600">
           표 형식과 예시 보기
           <IconChevron className="h-3.5 w-3.5 transition-transform group-open:rotate-180" />
         </summary>
         <div className="border-t border-line/80 px-3 py-3">
           <table className="w-full text-left text-[11px]">
             <thead>
-              <tr className="text-slate-400">
+              <tr className="text-stone-400">
                 <th className="pb-1.5 font-medium">열 이름</th>
                 <th className="pb-1.5 font-medium">필수</th>
                 <th className="pb-1.5 font-medium">내용</th>
               </tr>
             </thead>
-            <tbody className="text-slate-600">
+            <tbody className="text-stone-600">
               {COLUMN_GUIDE.map((item) => (
                 <tr key={item.column} className="border-t border-line/60">
                   <td className="py-1.5 font-mono">{item.column}</td>
-                  <td className="py-1.5 text-slate-400">{item.required ? "필수" : "선택"}</td>
+                  <td className="py-1.5 text-stone-400">{item.required ? "필수" : "선택"}</td>
                   <td className="py-1.5">{item.description}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <pre className="mt-3 max-h-40 overflow-auto rounded-lg bg-slate-50 p-2.5 font-mono text-[10.5px] leading-relaxed text-slate-600">
+          <pre className="mt-3 max-h-40 overflow-auto rounded-lg bg-stone-50 p-2.5 font-mono text-[10.5px] leading-relaxed text-stone-600">
             {SAMPLE_CSV.split("\n").slice(0, 5).join("\n")}
           </pre>
           <p className="mt-2 text-[11px] leading-relaxed text-muted">

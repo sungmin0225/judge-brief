@@ -3,7 +3,7 @@ import { IconGithub } from "@/components/icons";
 
 function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/50 bg-white/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-white/92 backdrop-blur-xl">
       <div className="mx-auto flex h-15 max-w-7xl items-center justify-between px-5 sm:px-6">
         <div className="flex items-center gap-2.5">
           <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-ink text-white">
@@ -37,7 +37,7 @@ function SiteHeader() {
 
 function SiteFooter() {
   return (
-    <footer className="mt-4 border-t border-white/50 bg-white/60 backdrop-blur">
+    <footer className="mt-4 border-t border-white/10 bg-white/92 backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-8 text-[11.5px] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>
           JudgeBrief는 해커톤 운영자를 위한 심사 브리프 도구입니다. 화면의 샘플 데이터는 모두

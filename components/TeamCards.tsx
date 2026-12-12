@@ -19,8 +19,8 @@ export function TeamCards({
         return (
           <article
             key={team.team}
-            className={`rounded-2xl border bg-surface p-4 transition-shadow hover:shadow-[0_4px_20px_rgba(20,22,31,0.05)] ${
-              team.deviation ? "border-amber-200" : "border-line"
+            className={`rounded-2xl border bg-surface p-4 transition-shadow hover:shadow-[0_4px_20px_rgba(12,10,11,0.05)] ${
+              team.deviation ? "border-[#e7d3ae]" : "border-line"
             }`}
           >
             <div className="flex items-start justify-between gap-2">
@@ -61,11 +61,11 @@ export function TeamCards({
                 .map((score) => (
                   <span
                     key={score.judge}
-                    className="inline-flex items-center gap-1 rounded-md bg-slate-50 px-1.5 py-0.5 text-[11px] text-slate-600 ring-1 ring-line/70 ring-inset"
+                    className="inline-flex items-center gap-1 rounded-md bg-stone-50 px-1.5 py-0.5 text-[11px] text-stone-600 ring-1 ring-line/70 ring-inset"
                     title={score.comment}
                   >
-                    <span className="text-slate-400">{score.judge}</span>
-                    <span className="tnum font-semibold text-slate-800">
+                    <span className="text-stone-400">{score.judge}</span>
+                    <span className="tnum font-semibold text-stone-800">
                       {formatScore(score.score)}
                     </span>
                   </span>
@@ -74,14 +74,14 @@ export function TeamCards({
 
             <div className="tnum mt-3 flex items-center gap-3 border-t border-line/70 pt-2.5 text-[11px] text-muted">
               <span>점수 폭 {formatScore(team.range)}</span>
-              <span className="text-slate-300">|</span>
+              <span className="text-stone-300">|</span>
               <span>표준편차 {formatScore(team.stdev)}</span>
-              <span className="text-slate-300">|</span>
+              <span className="text-stone-300">|</span>
               <span>{team.judgeCount}명 채점</span>
             </div>
 
             {feedback ? (
-              <p className="mt-2.5 line-clamp-2 text-[11.5px] leading-relaxed text-slate-600">
+              <p className="mt-2.5 line-clamp-2 text-[11.5px] leading-relaxed text-stone-600">
                 {feedback.note}
               </p>
             ) : null}

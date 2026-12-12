@@ -71,7 +71,7 @@ export function BriefTabs({
       </div>
 
       {notice ? (
-        <div className="flex items-start gap-2 border-b border-amber-200/70 bg-warn-soft px-4 py-2.5 text-[11.5px] leading-relaxed text-amber-900/80">
+        <div className="flex items-start gap-2 border-b border-[#e7d3ae]/70 bg-warn-soft px-4 py-2.5 text-[11.5px] leading-relaxed text-[#6b3a00]/80">
           <IconAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warn" />
           <span>{notice}</span>
         </div>
@@ -100,30 +100,30 @@ export function BriefTabs({
             <h3 className="text-lg font-semibold tracking-tight text-ink">
               {analysis.overall.headline}
             </h3>
-            <p className="mt-2 text-[13.5px] leading-7 text-slate-600">
+            <p className="mt-2 text-[13.5px] leading-7 text-stone-600">
               {analysis.overall.summary}
             </p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-line bg-slate-50/60 p-3.5">
-                <div className="mb-2 text-[11px] font-semibold tracking-wide text-slate-500">
+              <div className="rounded-xl border border-line bg-stone-50/60 p-3.5">
+                <div className="mb-2 text-[11px] font-semibold tracking-wide text-stone-500">
                   눈에 띈 점
                 </div>
                 <ul className="space-y-2">
                   {analysis.overall.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-[12.5px] leading-6 text-slate-700">
-                      <IconCheck className="mt-1 h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                    <li key={item} className="flex items-start gap-2 text-[12.5px] leading-6 text-stone-700">
+                      <IconCheck className="mt-1 h-3.5 w-3.5 shrink-0 text-[#1f1a1a]" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-xl border border-amber-200 bg-warn-soft p-3.5">
+              <div className="rounded-xl border border-[#e7d3ae] bg-warn-soft p-3.5">
                 <div className="mb-2 text-[11px] font-semibold tracking-wide text-warn">
                   확인이 필요한 점
                 </div>
                 <ul className="space-y-2">
                   {analysis.overall.cautions.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-[12.5px] leading-6 text-amber-900/85">
+                    <li key={item} className="flex items-start gap-2 text-[12.5px] leading-6 text-[#6b3a00]/85">
                       <IconAlert className="mt-1 h-3.5 w-3.5 shrink-0 text-warn" />
                       <span>{item}</span>
                     </li>
@@ -152,12 +152,12 @@ export function BriefTabs({
                     </div>
                     <CopyButton text={`${award.team} ${award.rank}위\n\n${award.citation}\n\n발표 멘트: ${award.announcement}`} label="복사" />
                   </div>
-                  <p className="mt-2.5 text-[13px] leading-7 text-slate-700">{award.citation}</p>
-                  <div className="mt-3 rounded-lg bg-slate-50 px-3.5 py-2.5">
-                    <div className="mb-1 text-[10.5px] font-semibold tracking-wide text-slate-400">
+                  <p className="mt-2.5 text-[13px] leading-7 text-stone-700">{award.citation}</p>
+                  <div className="mt-3 rounded-lg bg-stone-50 px-3.5 py-2.5">
+                    <div className="mb-1 text-[10.5px] font-semibold tracking-wide text-stone-400">
                       사회자 멘트
                     </div>
-                    <p className="text-[12.5px] leading-6 text-slate-700">{award.announcement}</p>
+                    <p className="text-[12.5px] leading-6 text-stone-700">{award.announcement}</p>
                   </div>
                 </article>
               );
@@ -187,16 +187,16 @@ export function BriefTabs({
                     <span className="text-[11px] text-muted group-open:hidden">펼치기</span>
                     <span className="hidden text-[11px] text-muted group-open:inline">접기</span>
                   </summary>
-                  <p className="mt-2 text-[12.5px] leading-6 text-slate-600">{feedback.note}</p>
+                  <p className="mt-2 text-[12.5px] leading-6 text-stone-600">{feedback.note}</p>
                   <div className="mt-2.5 grid gap-3 sm:grid-cols-2">
                     <div>
-                      <div className="mb-1 text-[10.5px] font-semibold tracking-wide text-emerald-600">
+                      <div className="mb-1 text-[10.5px] font-semibold tracking-wide text-[#1f1a1a]">
                         강점
                       </div>
                       <ul className="space-y-1.5">
                         {feedback.strengths.map((item) => (
-                          <li key={item} className="flex items-start gap-1.5 text-[12px] leading-5 text-slate-600">
-                            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-emerald-400" />
+                          <li key={item} className="flex items-start gap-1.5 text-[12px] leading-5 text-stone-600">
+                            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#18181b]" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -208,8 +208,8 @@ export function BriefTabs({
                       </div>
                       <ul className="space-y-1.5">
                         {feedback.improvements.map((item) => (
-                          <li key={item} className="flex items-start gap-1.5 text-[12px] leading-5 text-slate-600">
-                            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-amber-400" />
+                          <li key={item} className="flex items-start gap-1.5 text-[12px] leading-5 text-stone-600">
+                            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#b45309]" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -234,7 +234,7 @@ export function BriefTabs({
                   className={`shrink-0 rounded-full px-3 py-1.5 text-left text-[12px] transition ${
                     activeEmail?.team === email.team
                       ? "bg-brand-soft font-semibold text-brand-ink"
-                      : "text-slate-600 hover:bg-slate-50"
+                      : "text-stone-600 hover:bg-stone-50"
                   }`}
                 >
                   {email.team}
@@ -244,12 +244,12 @@ export function BriefTabs({
             <div>
               {activeEmail ? (
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-xl border border-b-0 border-line bg-slate-50/70 px-3.5 py-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-xl border border-b-0 border-line bg-stone-50/70 px-3.5 py-2.5">
                     <div className="min-w-0">
-                      <div className="text-[10.5px] font-semibold tracking-wide text-slate-400">
+                      <div className="text-[10.5px] font-semibold tracking-wide text-stone-400">
                         제목
                       </div>
-                      <div className="truncate text-[12.5px] font-medium text-slate-700">
+                      <div className="truncate text-[12.5px] font-medium text-stone-700">
                         {activeEmail.subject}
                       </div>
                     </div>
@@ -262,7 +262,7 @@ export function BriefTabs({
                       />
                     </div>
                   </div>
-                  <pre className="max-h-[26rem] overflow-auto rounded-b-xl border border-line bg-white px-3.5 py-3 font-sans text-[12.5px] leading-7 whitespace-pre-wrap text-slate-700">
+                  <pre className="max-h-[26rem] overflow-auto rounded-b-xl border border-line bg-white px-3.5 py-3 font-sans text-[12.5px] leading-7 whitespace-pre-wrap text-stone-700">
                     {activeEmail.body}
                   </pre>
                   <p className="mt-2 flex items-center gap-1.5 text-[11px] text-muted">
@@ -288,14 +288,14 @@ export function BriefTabs({
                 <button
                   type="button"
                   onClick={downloadMarkdown}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1.5 text-xs font-medium text-stone-600 transition hover:bg-stone-50"
                 >
                   <IconDownload className="h-3.5 w-3.5" />
                   .md 저장
                 </button>
               </div>
             </div>
-            <pre className="max-h-[32rem] overflow-auto rounded-xl border border-line bg-slate-50/70 p-3.5 font-mono text-[11.5px] leading-6 whitespace-pre-wrap text-slate-700">
+            <pre className="max-h-[32rem] overflow-auto rounded-xl border border-line bg-stone-50/70 p-3.5 font-mono text-[11.5px] leading-6 whitespace-pre-wrap text-stone-700">
               {markdown}
             </pre>
           </div>

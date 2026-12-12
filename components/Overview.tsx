@@ -79,11 +79,11 @@ function JudgeChips({ team }: { team: TeamAggregate }) {
         .map((score) => (
           <span
             key={score.judge}
-            className="inline-flex items-center gap-1 rounded-md border border-line bg-white px-1.5 py-0.5 text-[11px] text-slate-600"
+            className="inline-flex items-center gap-1 rounded-md border border-line bg-white px-1.5 py-0.5 text-[11px] text-stone-600"
             title={score.comment}
           >
-            <span className="text-slate-400">{score.judge}</span>
-            <span className="tnum font-semibold text-slate-800">{formatScore(score.score)}</span>
+            <span className="text-stone-400">{score.judge}</span>
+            <span className="tnum font-semibold text-stone-800">{formatScore(score.score)}</span>
           </span>
         ))}
     </div>
@@ -106,7 +106,7 @@ export function RankingTable({ aggregation }: { aggregation: Aggregation }) {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[560px] border-collapse text-sm">
           <thead>
-            <tr className="bg-slate-50/70 text-[11px] text-slate-500">
+            <tr className="bg-stone-50/70 text-[11px] text-stone-500">
               <th className="px-4 py-2 text-left font-medium">순위</th>
               <th className="px-2 py-2 text-left font-medium">팀</th>
               <th className="hidden px-2 py-2 text-left font-medium sm:table-cell">심사위원 점수</th>
@@ -119,8 +119,8 @@ export function RankingTable({ aggregation }: { aggregation: Aggregation }) {
             {aggregation.teams.map((team) => (
               <tr
                 key={team.team}
-                className={`border-t border-line/70 transition-colors hover:bg-slate-50/60 ${
-                  team.rank === 1 ? "bg-amber-50/40" : ""
+                className={`border-t border-line/70 transition-colors hover:bg-stone-50/60 ${
+                  team.rank === 1 ? "bg-[#fbf1e0]/40" : ""
                 }`}
               >
                 <td className="px-4 py-2.5">
@@ -157,7 +157,7 @@ export function RankingTable({ aggregation }: { aggregation: Aggregation }) {
                       편차 {formatScore(team.range)}
                     </Badge>
                   ) : (
-                    <span className="text-[11px] text-slate-300">정상</span>
+                    <span className="text-[11px] text-stone-300">정상</span>
                   )}
                 </td>
               </tr>
@@ -185,16 +185,16 @@ export function JudgeTable({ aggregation }: { aggregation: Aggregation }) {
           const width = Math.min(100, (judge.average / aggregation.scale) * 100);
           return (
             <div key={judge.judge} className="flex items-center gap-3 px-4 py-2.5">
-              <div className="w-20 shrink-0 truncate text-xs font-medium text-slate-700">
+              <div className="w-20 shrink-0 truncate text-xs font-medium text-stone-700">
                 {judge.judge}
               </div>
-              <div className="relative h-1.5 flex-1 rounded-full bg-slate-100">
+              <div className="relative h-1.5 flex-1 rounded-full bg-stone-100">
                 <div
                   className="absolute inset-y-0 left-0 rounded-full bg-brand/70"
                   style={{ width: `${width}%` }}
                 />
                 <div
-                  className="absolute top-1/2 h-2.5 w-0.5 -translate-y-1/2 rounded-full bg-slate-300"
+                  className="absolute top-1/2 h-2.5 w-0.5 -transtone-y-1/2 rounded-full bg-stone-300"
                   style={{
                     left: `${(aggregation.overall.average / aggregation.scale) * 100}%`,
                   }}
@@ -206,7 +206,7 @@ export function JudgeTable({ aggregation }: { aggregation: Aggregation }) {
               </div>
               <div
                 className={`tnum w-14 shrink-0 text-right text-[11px] ${
-                  judge.delta >= 0 ? "text-emerald-600" : "text-rose-500"
+                  judge.delta >= 0 ? "text-[#1f1a1a]" : "text-[#b91c1c]"
                 }`}
               >
                 {judge.delta >= 0 ? "+" : ""}

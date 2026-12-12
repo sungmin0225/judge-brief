@@ -1,8 +1,8 @@
 /*
  * 이 파일이 하는 일
  * 앱 전체의 색, 글꼴, 배경, 공통 버튼과 카드 모양을 정의합니다.
- * 행사 운영 웹앱 4종이 함께 쓰는 디자인 시스템(오로라 배경, 남색 라인, 검정 주 버튼)
- * 값을 그대로 담고 있어, 다른 모듈과 화면 인상이 이어집니다.
+ * 행사 운영 웹앱 4종이 함께 쓰는 디자인 시스템(블랙레드 오로라 배경, 스모키 라인,
+ * 검정 주 버튼) 값을 그대로 담고 있어, 다른 모듈과 화면 인상이 이어집니다.
  * 필요한 환경변수: 없음
  */
 
@@ -17,26 +17,26 @@
     monospace;
 
   /* 표면과 글자 */
-  --color-canvas: #eef1fa;
+  --color-canvas: #0e1117;
   --color-surface: #ffffff;
-  --color-soft: #f3f5fc;
-  --color-line: #d9def0;
+  --color-soft: #f7f3f3;
+  --color-line: #e6e0e0;
   --color-ink: #0e1117;
-  --color-ink-2: #2b3142;
-  --color-muted: #4c5466;
+  --color-ink-2: #26201f;
+  --color-muted: #5d5352;
 
-  /* 포인트: 이름은 brand, 실제 색은 남색 도는 인디고 */
-  --color-brand: #3d56d8;
-  --color-brand-ink: #1e2a73;
-  --color-brand-soft: #e9edfd;
+  /* 포인트: 블랙과 레드 두 축. brand는 레드 */
+  --color-brand: #dc2626;
+  --color-brand-ink: #7f1d1d;
+  --color-brand-soft: #fdeeee;
 
-  /* 상태 4색 */
-  --color-success: #1d7a3a;
-  --color-success-soft: #e3f4e8;
-  --color-warn: #9a5b00;
-  --color-warn-soft: #fff1d6;
-  --color-danger: #b3261e;
-  --color-danger-soft: #fdecea;
+  /* 상태 4색: 제출과 확정은 차콜과 잉크, 수정요청은 브론즈 */
+  --color-success: #1f1a1a;
+  --color-success-soft: #ece4e4;
+  --color-warn: #8a4b00;
+  --color-warn-soft: #fbf1e0;
+  --color-danger: #991b1b;
+  --color-danger-soft: #fbe4e4;
 
   /* 모서리: 버튼과 입력 8, 카드 10~14, 배지는 99 */
   --radius-md: 8px;
@@ -52,12 +52,12 @@ html {
 
 body {
   min-height: 100vh;
-  background-color: #eef1fa;
+  background-color: #0e1117;
   background-image:
-    radial-gradient(55% 70% at 12% 55%, rgba(95, 224, 173, 0.5), transparent 70%),
-    radial-gradient(35% 90% at 62% 40%, rgba(255, 255, 255, 0.95), transparent 70%),
-    radial-gradient(60% 80% at 100% 85%, rgba(102, 128, 234, 0.55), transparent 70%),
-    linear-gradient(125deg, #8d9df2 0%, #8cdcd5 38%, #d6f3f6 58%, #9bc0f1 78%, #7f90ea 100%);
+    radial-gradient(55% 70% at 12% 55%, rgba(127, 29, 29, 0.55), transparent 70%),
+    radial-gradient(35% 90% at 62% 40%, rgba(220, 38, 38, 0.12), transparent 70%),
+    radial-gradient(60% 80% at 100% 85%, rgba(59, 13, 20, 0.85), transparent 72%),
+    linear-gradient(125deg, #0b0d11 0%, #1a1115 38%, #2a1216 58%, #14161a 78%, #0e1117 100%);
   background-attachment: fixed;
   background-repeat: no-repeat;
   background-size: cover;
@@ -69,13 +69,13 @@ body {
 }
 
 ::selection {
-  background-color: #c9d3fb;
-  color: #1e2a73;
+  background-color: #fbd0d0;
+  color: #7f1d1d;
 }
 
-/* 포커스 링은 브라우저 기본 파랑 대신 포인트색으로 통일합니다. */
+/* 포커스 링은 브라우저 기본 파랑 대신 레드로 통일합니다. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid rgba(61, 86, 216, 0.65);
+  outline: 2px solid rgba(220, 38, 38, 0.65);
   outline-offset: 2px;
 }
 
@@ -83,16 +83,17 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* 첫 화면은 오로라 배경 위에 흰 글로우만 얹습니다. */
+/* 첫 화면은 어두운 오로라 위에 붉은 글로우만 얹습니다. */
 .hero-glow {
   background:
-    radial-gradient(56rem 26rem at 18% -14%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 62%);
+    radial-gradient(56rem 26rem at 18% -14%, rgba(220, 38, 38, 0.22) 0%, rgba(220, 38, 38, 0) 62%),
+    radial-gradient(40rem 22rem at 96% 0%, rgba(127, 29, 29, 0.32) 0%, rgba(127, 29, 29, 0) 58%);
 }
 
 .grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.45) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 32px 32px;
   mask-image: radial-gradient(75% 70% at 50% 0%, #000 0%, transparent 88%);
   -webkit-mask-image: radial-gradient(75% 70% at 50% 0%, #000 0%, transparent 88%);
@@ -107,7 +108,7 @@ select {
 /* 얇은 스크롤 막대 */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #b9c2dd transparent;
+  scrollbar-color: #cfc6c6 transparent;
 }
 
 /* ── 공통 조각 ───────────────────────────────────────────── */
@@ -120,8 +121,8 @@ select {
   padding: 4px;
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 1px 2px rgba(14, 17, 23, 0.05);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 2px rgba(14, 17, 23, 0.18);
   backdrop-filter: blur(14px) saturate(140%);
   max-width: 100%;
   overflow-x: auto;
@@ -136,7 +137,7 @@ select {
   border-radius: 99px;
   font-size: 12.5px;
   font-weight: 700;
-  color: #4c5466;
+  color: #5d5352;
   background: transparent;
   transition:
     background 0.16s ease,
@@ -152,6 +153,9 @@ select {
 .pill[data-active="true"] {
   background: #0e1117;
   color: #ffffff;
+  box-shadow:
+    inset 0 0 0 1px rgba(220, 38, 38, 0.45),
+    0 6px 16px -12px rgba(220, 38, 38, 0.85);
 }
 
 .pill .pill-count {
@@ -161,8 +165,8 @@ select {
   height: 18px;
   padding: 0 5px;
   border-radius: 99px;
-  background: #e9edfd;
-  color: #1e2a73;
+  background: #fdeeee;
+  color: #b91c1c;
   font-size: 10.5px;
   font-weight: 700;
 }
@@ -186,25 +190,26 @@ select {
 }
 
 .badge-neutral {
-  background: #f3f5fc;
-  color: #4c5466;
-  box-shadow: inset 0 0 0 1px #d9def0;
+  background: #f7f3f3;
+  color: #5d5352;
+  box-shadow: inset 0 0 0 1px #e6e0e0;
 }
 .badge-brand {
-  background: #e9edfd;
-  color: #1e2a73;
+  background: #dc2626;
+  color: #ffffff;
 }
 .badge-warn {
-  background: #fff1d6;
-  color: #9a5b00;
+  background: #fbf1e0;
+  color: #8a4b00;
 }
 .badge-success {
-  background: #e3f4e8;
-  color: #1d7a3a;
+  background: #ece4e4;
+  color: #1a1515;
+  box-shadow: inset 0 0 0 1px #dcd1d1;
 }
 .badge-danger {
-  background: #fdecea;
-  color: #b3261e;
+  background: #fbe4e4;
+  color: #991b1b;
 }
 
 /* 요약 KPI: 큰 숫자 + 작은 라벨 + 진행바 */
@@ -224,7 +229,7 @@ select {
   position: relative;
   overflow: hidden;
   padding: 15px 18px 14px;
-  border: 1px solid #d9def0;
+  border: 1px solid #e6e0e0;
   border-radius: 14px;
   background: #ffffff;
   text-align: left;
@@ -234,12 +239,12 @@ select {
 }
 
 button.kpi:hover {
-  border-color: #b9c4ea;
+  border-color: #dcb8b8;
 }
 
 .kpi[aria-pressed="true"] {
-  border-color: rgba(61, 86, 216, 0.55);
-  box-shadow: 0 0 0 3px rgba(61, 86, 216, 0.12);
+  border-color: rgba(220, 38, 38, 0.55);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
 }
 
 .kpi-label {
@@ -248,7 +253,7 @@ button.kpi:hover {
   gap: 5px;
   font-size: 12px;
   font-weight: 600;
-  color: #4c5466;
+  color: #5d5352;
 }
 
 .kpi-value {
@@ -265,36 +270,36 @@ button.kpi:hover {
   margin-left: 3px;
   font-size: 12px;
   font-weight: 600;
-  color: #4c5466;
+  color: #5d5352;
 }
 
 .kpi-hint {
   margin-top: 4px;
   font-size: 11px;
   line-height: 1.5;
-  color: #4c5466;
+  color: #5d5352;
 }
 
 .kpi-track {
   margin-top: 11px;
   height: 4px;
   border-radius: 99px;
-  background: #f3f5fc;
+  background: #f7f3f3;
   overflow: hidden;
 }
 
 .kpi-fill {
   height: 100%;
   border-radius: 99px;
-  background: #3d56d8;
+  background: #dc2626;
   transition: width 0.5s ease;
 }
 
 .kpi-fill.is-warn {
-  background: #c98a2e;
+  background: #b45309;
 }
 .kpi-fill.is-success {
-  background: #2f9256;
+  background: #1f1a1a;
 }
 
 /* 버튼: 주 동작은 검정 채움, 보조는 흰 바탕 + 라인 */
@@ -315,32 +320,39 @@ button.kpi:hover {
 }
 
 .btn-primary {
-  background: #0e1117;
+  background: linear-gradient(180deg, #1c1c1f 0%, #0e1117 100%);
   color: #ffffff;
+  box-shadow:
+    inset 0 0 0 1px rgba(220, 38, 38, 0.55),
+    0 12px 28px -14px rgba(220, 38, 38, 0.85);
 }
 .btn-primary:hover {
-  background: #2b3142;
+  background: linear-gradient(180deg, #2a2124 0%, #171317 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(248, 113, 113, 0.55),
+    0 14px 30px -16px rgba(220, 38, 38, 0.95);
 }
 
 .btn-ghost {
-  border: 1px solid #d9def0;
+  border: 1px solid #e6e0e0;
   background: #ffffff;
-  color: #2b3142;
+  color: #26201f;
 }
 .btn-ghost:hover {
-  background: #f3f5fc;
+  background: #f7f3f3;
 }
 
 .btn:disabled {
-  background: #e6e9f4;
-  color: #8b93a8;
-  border-color: #e6e9f4;
+  background: #ece7e7;
+  color: #9a9195;
+  border-color: #ece7e7;
+  box-shadow: none;
   cursor: not-allowed;
 }
 
 /* 문서형 흰 시트와 정의행 */
 .sheet {
-  border: 1px solid #d9def0;
+  border: 1px solid #e6e0e0;
   border-radius: 14px;
   background: #ffffff;
 }
@@ -350,7 +362,7 @@ button.kpi:hover {
   grid-template-columns: 7.5rem minmax(0, 1fr);
   gap: 12px;
   padding: 9px 0;
-  border-bottom: 1px solid #f0f2f9;
+  border-bottom: 1px solid #f2eded;
   font-size: 13px;
 }
 
@@ -361,17 +373,17 @@ button.kpi:hover {
 .doc-label {
   font-size: 12px;
   font-weight: 600;
-  color: #4c5466;
+  color: #5d5352;
 }
 
 /* 글래스 카드: 심사위원 화면처럼 배경이 비쳐야 하는 곳 */
 .glass {
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.9);
   box-shadow:
-    0 1px 2px rgba(14, 17, 23, 0.04),
-    0 18px 40px -32px rgba(14, 17, 23, 0.45);
+    0 1px 2px rgba(12, 10, 11, 0.06),
+    0 22px 48px -34px rgba(0, 0, 0, 0.8);
   backdrop-filter: blur(16px) saturate(140%);
 }
 
@@ -386,8 +398,8 @@ button.kpi:hover {
   gap: 10px;
   margin-top: 18px;
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-  border-top: 1px solid rgba(217, 222, 240, 0.9);
-  background: linear-gradient(180deg, rgba(238, 241, 250, 0) 0%, rgba(238, 241, 250, 0.94) 30%, #eef1fa 62%);
+  border-top: 1px solid rgba(230, 224, 224, 0.16);
+  background: linear-gradient(180deg, rgba(14, 17, 23, 0) 0%, rgba(14, 17, 23, 0.9) 30%, #0e1117 62%);
   backdrop-filter: blur(6px);
 }
 

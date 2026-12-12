@@ -207,25 +207,25 @@ export function JudgeBriefApp() {
 
   return (
     <div>
-      <section className="hero-glow relative overflow-hidden border-b border-white/40">
+      <section className="hero-glow relative overflow-hidden border-b border-white/10">
         <div className="grid-pattern absolute inset-0 opacity-40" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-5 pt-12 pb-10 sm:px-6 sm:pt-14">
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
               <div className="badge badge-neutral gap-2 px-3 py-1 text-[11px] backdrop-blur">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#18181b]" />
                 클로드 API / 클로드 Pro 복붙 지원
               </div>
-              <h1 className="mt-5 text-[2.1rem] leading-[1.22] font-semibold tracking-tight sm:text-[2.9rem]">
+              <h1 className="mt-5 text-[2.1rem] leading-[1.22] font-semibold tracking-tight text-white sm:text-[2.9rem]">
                 심사 점수는 표로,
                 <br />
                 브리프는 <span className="text-brand">3분</span> 만에.
               </h1>
-              <p className="mt-5 max-w-xl text-[14.5px] leading-7 text-slate-600">
+              <p className="mt-5 max-w-xl text-[14.5px] leading-7 text-white/75">
                 해커톤 심사 표를 올리면 팀별 집계와 순위, 심사위원 간 편차 점검을 바로 계산합니다.
                 이어서 클로드가 총평, 수상 사유서, 참가팀 피드백 메일 초안까지 작성합니다.
               </p>
-              <p className="mt-2.5 max-w-xl text-[13px] leading-7 text-slate-600">
+              <p className="mt-2.5 max-w-xl text-[13px] leading-7 text-white/65">
                 API 키가 없어도 됩니다. 클로드 Pro 구독 중이라면 프롬프트를 복사해 붙여넣고, 받은
                 답변을 다시 붙여넣는 방식으로 바로 쓸 수 있습니다.
               </p>
@@ -249,7 +249,7 @@ export function JudgeBriefApp() {
                   <IconArrow className="h-4 w-4" />
                 </button>
               </div>
-              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[11.5px] text-slate-500">
+              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[11.5px] text-white/55">
                 <span>CSV 업로드 / 표 붙여넣기</span>
                 <span>편차 자동 점검</span>
                 <span>클로드 Pro 붙여넣기 지원</span>
@@ -261,7 +261,7 @@ export function JudgeBriefApp() {
               <div className="glass rotate-[0.6deg] p-4">
                 <div className="flex items-center justify-between border-b border-line pb-3">
                   <div>
-                    <div className="text-[10.5px] font-medium text-slate-400">샘플 미리보기</div>
+                    <div className="text-[10.5px] font-medium text-stone-400">샘플 미리보기</div>
                     <div className="mt-0.5 text-[13px] font-semibold">2026 대학생 AI 서비스 해커톤 본선</div>
                   </div>
                   <Badge tone="brand">6팀 / 4명</Badge>
@@ -269,24 +269,24 @@ export function JudgeBriefApp() {
                 <div className="mt-3 space-y-2.5">
                   {HERO_PREVIEW.map((row, index) => (
                     <div key={row.team} className="flex items-center gap-2">
-                      <span className="tnum w-4 text-[11px] text-slate-400">{index + 1}</span>
-                      <span className="w-16 shrink-0 truncate text-[12px] font-medium text-slate-700">
+                      <span className="tnum w-4 text-[11px] text-stone-400">{index + 1}</span>
+                      <span className="w-16 shrink-0 truncate text-[12px] font-medium text-stone-700">
                         {row.team}
                       </span>
-                      <div className="h-1.5 flex-1 rounded-full bg-slate-100">
+                      <div className="h-1.5 flex-1 rounded-full bg-stone-100">
                         <div
-                          className={`h-full rounded-full ${row.warn ? "bg-amber-400" : "bg-brand/80"}`}
+                          className={`h-full rounded-full ${row.warn ? "bg-[#b45309]" : "bg-brand/80"}`}
                           style={{ width: `${row.width}%` }}
                         />
                       </div>
-                      <span className="tnum w-9 text-right text-[11.5px] font-semibold text-slate-700">
+                      <span className="tnum w-9 text-right text-[11.5px] font-semibold text-stone-700">
                         {formatScore(row.average)}
                       </span>
                     </div>
                   ))}
                 </div>
                 <div className="mt-3 flex items-center justify-between border-t border-line pt-2.5 text-[11px]">
-                  <span className="text-slate-500">편차 주의 2팀</span>
+                  <span className="text-stone-500">편차 주의 2팀</span>
                   <span className="inline-flex items-center gap-1 font-medium text-warn">
                     <IconAlert className="h-3.5 w-3.5" />
                     확인 권장
@@ -299,7 +299,7 @@ export function JudgeBriefApp() {
       </section>
 
       <div className="mx-auto max-w-7xl px-5 pb-24 sm:px-6">
-        <div className="sticky top-14 z-20 -mx-1 flex flex-wrap items-center gap-3 bg-gradient-to-b from-[#eef1fa] via-[#eef1fa]/90 to-transparent px-1 py-3 sm:top-16">
+        <div className="sticky top-14 z-20 -mx-1 flex flex-wrap items-center gap-3 bg-gradient-to-b from-[#0e1117] via-[#0e1117]/90 to-transparent px-1 py-3 sm:top-16">
           <div className="pillbar" role="tablist" aria-label="심사 브리프 화면">
             {VIEWS.map((item) => (
               <button
@@ -320,7 +320,7 @@ export function JudgeBriefApp() {
               </button>
             ))}
           </div>
-          <p className="hidden text-[11.5px] text-muted sm:block">
+          <p className="hidden text-[11.5px] text-white/55 sm:block">
             {VIEWS.find((item) => item.key === view)?.description}
           </p>
         </div>
@@ -359,18 +359,18 @@ export function JudgeBriefApp() {
                 <ClaudeProPanel payload={payload} onApply={handleApplyPro} />
 
                 <div className="mt-4 border-t border-line/80 pt-3">
-                  <div className="text-[11px] font-semibold tracking-wide text-slate-500">
+                  <div className="text-[11px] font-semibold tracking-wide text-stone-500">
                     API 키로 바로 생성
                   </div>
                 </div>
 
                 <details className="group mt-2 rounded-lg border border-line/80">
-                  <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-[11.5px] font-medium text-slate-600">
+                  <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-[11.5px] font-medium text-stone-600">
                     <span className="inline-flex items-center gap-1.5">
                       <IconKey className="h-3.5 w-3.5" />
                       API 키 직접 입력
                     </span>
-                    <span className="text-[10.5px] text-slate-400">선택</span>
+                    <span className="text-[10.5px] text-stone-400">선택</span>
                   </summary>
                   <div className="border-t border-line/80 px-3 py-2.5">
                     <input
@@ -416,8 +416,8 @@ export function JudgeBriefApp() {
                 ) : null}
 
                 {analyzeError ? (
-                  <div className="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5">
-                    <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-rose-700">
+                  <div className="mt-3 rounded-lg border border-[#f0c4c4] bg-[#fbe9e9] px-3 py-2.5">
+                    <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-[#991b1b]">
                       <IconAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                       {analyzeError}
                     </p>
@@ -425,7 +425,7 @@ export function JudgeBriefApp() {
                       type="button"
                       onClick={() => void runAnalyze(true)}
                       disabled={!aggregation}
-                      className="mt-2 text-[11px] font-medium text-rose-700 underline underline-offset-2 hover:text-rose-900"
+                      className="mt-2 text-[11px] font-medium text-[#991b1b] underline underline-offset-2 hover:text-[#7f1d1d]"
                     >
                       데모 분석으로 대신 보기
                     </button>
@@ -490,7 +490,7 @@ export function JudgeBriefApp() {
                     <IconChartEmpty />
                     <h2 className="text-base font-semibold tracking-tight">표를 기다리고 있습니다</h2>
                   </div>
-                  <p className="mt-2 max-w-xl text-[13px] leading-7 text-slate-600">
+                  <p className="mt-2 max-w-xl text-[13px] leading-7 text-stone-600">
                     왼쪽에 CSV를 올리거나 표를 붙여넣으면 순위와 편차 경고가 바로 만들어집니다. 형식이
                     맞지 않아도 괜찮습니다. 먼저 샘플 데이터로 전체 흐름을 볼 수 있습니다.
                   </p>
@@ -517,7 +517,7 @@ export function JudgeBriefApp() {
                     <div className="overflow-x-auto">
                       <table className="w-full min-w-[420px] text-left text-[11.5px]">
                         <thead>
-                          <tr className="text-slate-400">
+                          <tr className="text-stone-400">
                             {EXAMPLE_TABLE.headers.map((header) => (
                               <th key={header} className="px-3 py-2 font-medium">
                                 {header}
@@ -527,7 +527,7 @@ export function JudgeBriefApp() {
                         </thead>
                         <tbody>
                           {EXAMPLE_TABLE.rows.map((row, index) => (
-                            <tr key={index} className="border-t border-line/70 text-slate-600">
+                            <tr key={index} className="border-t border-line/70 text-stone-600">
                               {row.map((cell, cellIndex) => (
                                 <td key={cellIndex} className={`px-3 py-1.5 ${cellIndex === 2 ? "tnum" : ""}`}>
                                   {cell}
@@ -569,6 +569,7 @@ export function JudgeBriefApp() {
               <SectionTitle
                 title="팀별 카드"
                 description="심사위원 점수 분포와 편차 경고를 한눈에 확인하세요."
+                onDark
               />
               <TeamCards aggregation={aggregation} feedbacks={result?.analysis.teams} />
             </div>
@@ -577,7 +578,7 @@ export function JudgeBriefApp() {
 
         {view === "judges" && aggregation ? (
           <div className="space-y-4 pt-3">
-            <p className="text-[11.5px] leading-relaxed text-muted">
+            <p className="text-[11.5px] leading-relaxed text-white/65">
               검증과 감사에 쓰는 화면입니다. 위원별 평균이 전체 평균에서 얼마나 벗어났는지 봅니다.
             </p>
             <JudgeTable aggregation={aggregation} />
