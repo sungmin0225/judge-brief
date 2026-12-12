@@ -18,6 +18,15 @@ type ServerStatus = {
   model: string;
 };
 
+type View = "input" | "ranking" | "judges" | "brief";
+
+const VIEWS: { key: View; label: string; description: string }[] = [
+  { key: "input", label: "입력", description: "점수 표를 넣고 브리프를 만듭니다" },
+  { key: "ranking", label: "순위", description: "순위표와 팀별 카드" },
+  { key: "judges", label: "심사위원", description: "위원별 성향과 편차 점검" },
+  { key: "brief", label: "브리프", description: "총평, 수상 사유서, 피드백 메일" },
+];
+
 const HERO_PREVIEW = [
   { team: "팀 루프", average: 90.5, width: 90.5 },
   { team: "팀 백지", average: 89.5, width: 89.5 },
@@ -34,6 +43,7 @@ export function JudgeBriefApp() {
   const [analyzing, setAnalyzing] = useState(false);
   const [analyzeError, setAnalyzeError] = useState<string | null>(null);
   const [serverStatus, setServerStatus] = useState<ServerStatus | null>(null);
+  const [view, setView] = useState<View>("input");
 
   const inputSectionRef = useRef<HTMLDivElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -118,13 +128,11 @@ export function JudgeBriefApp() {
   };
 
   const handleLoadSample = () => {
+    setView("ranking");
     setRawText(SAMPLE_CSV);
     setFileName("sample-scores.csv");
     setTitle(SAMPLE_TITLE);
     resetResult();
-    window.setTimeout(() => {
-      inputSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 30);
   };
 
   const handleClear = () => {
@@ -159,6 +167,7 @@ export function JudgeBriefApp() {
         }
 
         setResult(data);
+        setView("brief");
         window.setTimeout(() => {
           resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 60);
@@ -183,6 +192,7 @@ export function JudgeBriefApp() {
           : undefined,
       analysis,
     });
+    setView("brief");
     window.setTimeout(() => {
       resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 60);
@@ -288,227 +298,325 @@ export function JudgeBriefApp() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-5 pb-24 sm:px-6 lg:pb-16">
-        <div className="grid items-start gap-6 pt-8 lg:grid-cols-12">
-          <div
-            ref={inputSectionRef}
-            className="scroll-mt-20 space-y-4 lg:sticky lg:top-20 lg:col-span-4 xl:col-span-3"
-          >
-            <DataInputPanel
-              rawText={rawText}
-              fileName={fileName}
-              title={title}
-              status={status}
-              onTextChange={handleTextChange}
-              onFile={handleFile}
-              onLoadSample={handleLoadSample}
-              onClear={handleClear}
-              onTitleChange={setTitle}
-            />
-
-            <section className="rounded-2xl border border-line bg-surface/95 p-5 backdrop-blur">
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="text-[11px] font-semibold tracking-[0.14em] text-brand">STEP 2</div>
-                  <h2 className="mt-1 text-base font-semibold tracking-tight">브리프 만들기</h2>
-                </div>
-                <Badge tone={hasServerKey || apiKey.trim() ? "brand" : "neutral"}>{modeLabel}</Badge>
-              </div>
-
-              <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
-                API 키가 없어도 클로드 Pro 구독만으로 브리프를 만들 수 있습니다. 키가 있으면 아래에서
-                한 번에 생성해도 됩니다.
-              </p>
-
-              <ClaudeProPanel payload={payload} onApply={handleApplyPro} />
-
-              <div className="mt-4 border-t border-line/80 pt-3">
-                <div className="text-[11px] font-semibold tracking-wide text-slate-500">
-                  API 키로 바로 생성
-                </div>
-              </div>
-
-              <details className="group mt-2 rounded-lg border border-line/80">
-                <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-[11.5px] font-medium text-slate-600">
-                  <span className="inline-flex items-center gap-1.5">
-                    <IconKey className="h-3.5 w-3.5" />
-                    API 키 직접 입력
-                  </span>
-                  <span className="text-[10.5px] text-slate-400">선택</span>
-                </summary>
-                <div className="border-t border-line/80 px-3 py-2.5">
-                  <input
-                    type="password"
-                    value={apiKey}
-                    onChange={(event) => setApiKey(event.target.value)}
-                    placeholder="sk-ant-..."
-                    autoComplete="off"
-                    className="w-full rounded-md border border-line bg-white px-2.5 py-1.5 font-mono text-[11.5px] outline-none focus:border-brand/50 focus:ring-2 focus:ring-brand/15"
-                  />
-                  <p className="mt-1.5 text-[10.5px] leading-relaxed text-muted">
-                    키는 이 요청에만 쓰고 저장하지 않습니다. 서버에 키가 있으면 서버 키를 먼저 씁니다.
-                  </p>
-                </div>
-              </details>
-
+      <div className="mx-auto max-w-7xl px-5 pb-24 sm:px-6">
+        <div className="sticky top-14 z-20 -mx-1 flex flex-wrap items-center gap-3 bg-gradient-to-b from-[#eef1fa] via-[#eef1fa]/90 to-transparent px-1 py-3 sm:top-16">
+          <div className="pillbar" role="tablist" aria-label="심사 브리프 화면">
+            {VIEWS.map((item) => (
               <button
+                key={item.key}
                 type="button"
-                onClick={() => void runAnalyze(false)}
-                disabled={!aggregation || analyzing}
-                className="btn btn-primary mt-4 w-full"
+                role="tab"
+                aria-selected={view === item.key}
+                onClick={() => setView(item.key)}
+                className={`pill ${view === item.key ? "is-active" : ""}`}
               >
-                {analyzing ? <IconSpinner className="h-4 w-4" /> : <IconSparkle className="h-4 w-4" />}
-                {analyzing ? "브리프 작성 중" : "브리프 생성"}
+                {item.label}
+                {item.key === "ranking" && aggregation ? (
+                  <span className="pill-count">{aggregation.overall.teamCount}</span>
+                ) : null}
+                {item.key === "judges" && aggregation ? (
+                  <span className="pill-count">{aggregation.overall.judgeCount}</span>
+                ) : null}
               </button>
-              <button
-                type="button"
-                onClick={() => void runAnalyze(true)}
-                disabled={!aggregation || analyzing}
-                className="btn btn-ghost mt-2 w-full text-[12.5px]"
-              >
-                키 없이 데모로 보기
-              </button>
-
-              {!aggregation ? (
-                <p className="mt-2 text-[10.5px] text-muted">점수 표를 먼저 넣어 주세요.</p>
-              ) : null}
-
-              {analyzing ? (
-                <p className="mt-2.5 text-[10.5px] leading-relaxed text-muted">
-                  심사 코멘트를 읽고 문장을 다듬는 중입니다. 20초에서 60초 정도 걸립니다.
-                </p>
-              ) : null}
-
-              {analyzeError ? (
-                <div className="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5">
-                  <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-rose-700">
-                    <IconAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                    {analyzeError}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => void runAnalyze(true)}
-                    disabled={!aggregation}
-                    className="mt-2 text-[11px] font-medium text-rose-700 underline underline-offset-2 hover:text-rose-900"
-                  >
-                    데모 분석으로 대신 보기
-                  </button>
-                </div>
-              ) : null}
-
-              <div className="mt-4 border-t border-line/80 pt-3 text-[10.5px] leading-relaxed text-muted">
-                모델: <span className="font-mono">{serverStatus?.model ?? "claude-sonnet-4-20250514"}</span>
-              </div>
-            </section>
+            ))}
           </div>
+          <p className="hidden text-[11.5px] text-muted sm:block">
+            {VIEWS.find((item) => item.key === view)?.description}
+          </p>
+        </div>
 
-          <div className="space-y-5 lg:col-span-8 xl:col-span-9">
-            {aggregation ? (
-              <>
-                <div>
-                  <SectionTitle
-                    step="집계 결과"
-                    title={title.trim() || "심사 결과"}
-                    description={`${aggregation.overall.teamCount}개 팀, ${aggregation.overall.rowCount}건의 채점을 ${aggregation.scale}점 기준으로 계산했습니다.`}
-                  />
-                  <StatCards aggregation={aggregation} />
+        {view === "input" ? (
+          <div className="grid items-start gap-6 pt-3 lg:grid-cols-12">
+            <div
+              ref={inputSectionRef}
+              className="scroll-mt-32 space-y-4 lg:col-span-5 xl:col-span-4"
+            >
+              <DataInputPanel
+                rawText={rawText}
+                fileName={fileName}
+                title={title}
+                status={status}
+                onTextChange={handleTextChange}
+                onFile={handleFile}
+                onLoadSample={handleLoadSample}
+                onClear={handleClear}
+                onTitleChange={setTitle}
+              />
+
+              <section className="rounded-2xl border border-line bg-surface/95 p-5 backdrop-blur">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="text-[11px] font-semibold tracking-[0.14em] text-brand">STEP 2</div>
+                    <h2 className="mt-1 text-base font-semibold tracking-tight">브리프 만들기</h2>
+                  </div>
+                  <Badge tone={hasServerKey || apiKey.trim() ? "brand" : "neutral"}>{modeLabel}</Badge>
                 </div>
 
-                <RankingTable aggregation={aggregation} />
-
-                <div>
-                  <SectionTitle
-                    title="팀별 카드"
-                    description="심사위원 점수 분포와 편차 경고를 한눈에 확인하세요."
-                  />
-                  <TeamCards aggregation={aggregation} feedbacks={result?.analysis.teams} />
-                </div>
-
-                <JudgeTable aggregation={aggregation} />
-
-                <div ref={resultRef} className="scroll-mt-20">
-                  {result ? (
-                    <BriefTabs
-                      title={title.trim() || "해커톤 본선 심사"}
-                      aggregation={aggregation}
-                      analysis={result.analysis}
-                      mode={result.mode}
-                      model={result.model}
-                      notice={result.notice}
-                    />
-                  ) : (
-                    <div className="rounded-2xl border border-dashed border-line bg-white/60 px-5 py-8 text-center">
-                      <p className="text-sm font-medium text-slate-600">
-                        브리프가 아직 없습니다.
-                      </p>
-                      <p className="mx-auto mt-1 max-w-md text-[12px] leading-relaxed text-muted">
-                        왼쪽에서 클로드용 프롬프트를 복사해 claude.ai에 붙여넣고, 받은 답변을 다시
-                        넣으면 총평, 수상 사유서, 참가팀 피드백 메일 초안이 이 자리에 나타납니다.
-                        API 키가 있으면 한 번에 생성할 수도 있습니다.
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </>
-            ) : (
-              <div className="rounded-2xl border border-line bg-surface p-6">
-                <div className="flex items-center gap-2">
-                  <IconChartEmpty />
-                  <h2 className="text-base font-semibold tracking-tight">표를 기다리고 있습니다</h2>
-                </div>
-                <p className="mt-2 max-w-xl text-[13px] leading-7 text-slate-600">
-                  왼쪽에 CSV를 올리거나 표를 붙여넣으면 순위, 편차 경고, 팀 카드가 바로 만들어집니다.
-                  형식이 맞지 않아도 괜찮습니다. 먼저 샘플 데이터로 전체 흐름을 볼 수 있습니다.
+                <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
+                  API 키가 없어도 클로드 Pro 구독만으로 브리프를 만들 수 있습니다.
                 </p>
 
-                <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                  {[
-                    { step: "01", title: "표 넣기", body: "CSV 파일, 엑셀 복사, 구글 시트 붙여넣기 모두 됩니다." },
-                    { step: "02", title: "자동 집계", body: "평균과 순위, 심사위원 편차를 즉시 계산합니다." },
-                    { step: "03", title: "브리프 생성", body: "클로드 Pro에 프롬프트를 넣거나 API 키로 총평, 사유서, 메일 초안을 만듭니다." },
-                  ].map((item) => (
-                    <div key={item.step} className="rounded-xl border border-line bg-slate-50/60 p-3.5">
-                      <div className="text-[10.5px] font-semibold tracking-widest text-brand">{item.step}</div>
-                      <div className="mt-1 text-[12.5px] font-semibold text-slate-800">{item.title}</div>
-                      <p className="mt-1 text-[11.5px] leading-relaxed text-muted">{item.body}</p>
-                    </div>
-                  ))}
+                <ClaudeProPanel payload={payload} onApply={handleApplyPro} />
+
+                <div className="mt-4 border-t border-line/80 pt-3">
+                  <div className="text-[11px] font-semibold tracking-wide text-slate-500">
+                    API 키로 바로 생성
+                  </div>
                 </div>
 
-                <div className="mt-6 overflow-hidden rounded-xl border border-line">
-                  <div className="flex items-center justify-between border-b border-line bg-slate-50 px-3 py-2 text-[11px] text-slate-500">
-                    <span>예시 표 (CSV)</span>
-                    <span>2팀 / 2명</span>
+                <details className="group mt-2 rounded-lg border border-line/80">
+                  <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-[11.5px] font-medium text-slate-600">
+                    <span className="inline-flex items-center gap-1.5">
+                      <IconKey className="h-3.5 w-3.5" />
+                      API 키 직접 입력
+                    </span>
+                    <span className="text-[10.5px] text-slate-400">선택</span>
+                  </summary>
+                  <div className="border-t border-line/80 px-3 py-2.5">
+                    <input
+                      type="password"
+                      value={apiKey}
+                      onChange={(event) => setApiKey(event.target.value)}
+                      placeholder="sk-ant-..."
+                      autoComplete="off"
+                      className="w-full rounded-md border border-line bg-white px-2.5 py-1.5 font-mono text-[11.5px] outline-none focus:border-brand/50 focus:ring-2 focus:ring-brand/15"
+                    />
+                    <p className="mt-1.5 text-[10.5px] leading-relaxed text-muted">
+                      키는 이 요청에만 쓰고 저장하지 않습니다.
+                    </p>
                   </div>
-                  <div className="overflow-x-auto">
-                    <table className="w-full min-w-[420px] text-left text-[11.5px]">
-                      <thead>
-                        <tr className="text-slate-400">
-                          {EXAMPLE_TABLE.headers.map((header) => (
-                            <th key={header} className="px-3 py-2 font-medium">
-                              {header}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {EXAMPLE_TABLE.rows.map((row, index) => (
-                          <tr key={index} className="border-t border-line/70 text-slate-600">
-                            {row.map((cell, cellIndex) => (
-                              <td key={cellIndex} className={`px-3 py-1.5 ${cellIndex === 2 ? "tnum" : ""}`}>
-                                {cell}
-                              </td>
+                </details>
+
+                <button
+                  type="button"
+                  onClick={() => void runAnalyze(false)}
+                  disabled={!aggregation || analyzing}
+                  className="btn btn-primary mt-4 w-full"
+                >
+                  {analyzing ? <IconSpinner className="h-4 w-4" /> : <IconSparkle className="h-4 w-4" />}
+                  {analyzing ? "브리프 작성 중" : "브리프 생성"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void runAnalyze(true)}
+                  disabled={!aggregation || analyzing}
+                  className="btn btn-ghost mt-2 w-full text-[12.5px]"
+                >
+                  키 없이 데모로 보기
+                </button>
+
+                {!aggregation ? (
+                  <p className="mt-2 text-[10.5px] text-muted">점수 표를 먼저 넣어 주세요.</p>
+                ) : null}
+
+                {analyzing ? (
+                  <p className="mt-2.5 text-[10.5px] leading-relaxed text-muted">
+                    심사 코멘트를 읽고 문장을 다듬는 중입니다. 20초에서 60초 정도 걸립니다.
+                  </p>
+                ) : null}
+
+                {analyzeError ? (
+                  <div className="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5">
+                    <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-rose-700">
+                      <IconAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                      {analyzeError}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => void runAnalyze(true)}
+                      disabled={!aggregation}
+                      className="mt-2 text-[11px] font-medium text-rose-700 underline underline-offset-2 hover:text-rose-900"
+                    >
+                      데모 분석으로 대신 보기
+                    </button>
+                  </div>
+                ) : null}
+
+                <div className="mt-4 border-t border-line/80 pt-3 text-[10.5px] leading-relaxed text-muted">
+                  모델: <span className="font-mono">{serverStatus?.model ?? "claude-sonnet-4-20250514"}</span>
+                </div>
+              </section>
+            </div>
+
+            <div className="space-y-4 lg:col-span-7 xl:col-span-8">
+              {aggregation ? (
+                <div className="sheet p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="text-[11px] font-semibold tracking-[0.14em] text-brand">표를 읽었습니다</p>
+                      <h2 className="mt-1 text-lg font-semibold tracking-tight">
+                        {title.trim() || "심사 결과"}
+                      </h2>
+                    </div>
+                    <Badge tone="success">준비됨</Badge>
+                  </div>
+                  <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+                    {[
+                      ["참가팀", `${aggregation.overall.teamCount}팀`],
+                      ["채점 기록", `${aggregation.overall.rowCount}건`],
+                      ["심사위원", `${aggregation.overall.judgeCount}명`],
+                      ["편차 주의", `${aggregation.deviationTeamCount}팀`],
+                    ].map(([label, value]) => (
+                      <div key={label}>
+                        <dt className="text-[11.5px] text-muted">{label}</dt>
+                        <dd className="tnum mt-0.5 text-[19px] font-bold text-ink">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setView("ranking")}
+                      className="btn btn-primary px-4 py-2.5 text-[13px]"
+                    >
+                      순위 보기
+                      <IconArrow className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setView("brief")}
+                      className="btn btn-ghost px-4 py-2.5 text-[13px]"
+                    >
+                      브리프 만들기
+                    </button>
+                  </div>
+                  <p className="mt-3 text-[11.5px] leading-relaxed text-muted">
+                    순위표에서 확인하고, 팀을 누르면 항목별 점수와 코멘트를 볼 수 있습니다.
+                  </p>
+                </div>
+              ) : (
+                <div className="sheet p-6">
+                  <div className="flex items-center gap-2">
+                    <IconChartEmpty />
+                    <h2 className="text-base font-semibold tracking-tight">표를 기다리고 있습니다</h2>
+                  </div>
+                  <p className="mt-2 max-w-xl text-[13px] leading-7 text-slate-600">
+                    왼쪽에 CSV를 올리거나 표를 붙여넣으면 순위와 편차 경고가 바로 만들어집니다. 형식이
+                    맞지 않아도 괜찮습니다. 먼저 샘플 데이터로 전체 흐름을 볼 수 있습니다.
+                  </p>
+
+                  <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                    {[
+                      { step: "01", title: "표 넣기", body: "CSV 파일, 엑셀 복사, 구글 시트 붙여넣기 모두 됩니다." },
+                      { step: "02", title: "자동 집계", body: "평균과 순위, 심사위원 편차를 즉시 계산합니다." },
+                      { step: "03", title: "브리프 생성", body: "총평, 수상 사유서, 피드백 메일 초안까지 만듭니다." },
+                    ].map((item) => (
+                      <div key={item.step} className="rounded-xl border border-line bg-soft/70 p-3.5">
+                        <div className="text-[10.5px] font-semibold tracking-widest text-brand">{item.step}</div>
+                        <div className="mt-1 text-[12.5px] font-semibold text-ink-2">{item.title}</div>
+                        <p className="mt-1 text-[11.5px] leading-relaxed text-muted">{item.body}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-6 overflow-hidden rounded-xl border border-line">
+                    <div className="flex items-center justify-between border-b border-line bg-soft px-3 py-2 text-[11px] text-muted">
+                      <span>예시 표 (CSV)</span>
+                      <span>2팀 / 2명</span>
+                    </div>
+                    <div className="overflow-x-auto">
+                      <table className="w-full min-w-[420px] text-left text-[11.5px]">
+                        <thead>
+                          <tr className="text-slate-400">
+                            {EXAMPLE_TABLE.headers.map((header) => (
+                              <th key={header} className="px-3 py-2 font-medium">
+                                {header}
+                              </th>
                             ))}
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody>
+                          {EXAMPLE_TABLE.rows.map((row, index) => (
+                            <tr key={index} className="border-t border-line/70 text-slate-600">
+                              {row.map((cell, cellIndex) => (
+                                <td key={cellIndex} className={`px-3 py-1.5 ${cellIndex === 2 ? "tnum" : ""}`}>
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 </div>
+              )}
+            </div>
+          </div>
+        ) : null}
+
+        {view !== "input" && !aggregation ? (
+          <div className="sheet mt-3 p-8 text-center">
+            <p className="text-sm font-semibold text-ink">아직 표가 없습니다.</p>
+            <p className="mx-auto mt-1 max-w-md text-[12px] leading-relaxed text-muted">
+              입력 탭에서 CSV나 표를 넣으면 순위, 편차, 브리프가 채워집니다.
+            </p>
+            <button
+              type="button"
+              onClick={() => setView("input")}
+              className="btn btn-primary mt-4 px-4 py-2.5 text-[13px]"
+            >
+              표 넣기
+            </button>
+          </div>
+        ) : null}
+
+        {view === "ranking" && aggregation ? (
+          <div className="space-y-5 pt-3">
+            <StatCards aggregation={aggregation} />
+            <RankingTable aggregation={aggregation} />
+            <div>
+              <SectionTitle
+                title="팀별 카드"
+                description="심사위원 점수 분포와 편차 경고를 한눈에 확인하세요."
+              />
+              <TeamCards aggregation={aggregation} feedbacks={result?.analysis.teams} />
+            </div>
+          </div>
+        ) : null}
+
+        {view === "judges" && aggregation ? (
+          <div className="space-y-4 pt-3">
+            <p className="text-[11.5px] leading-relaxed text-muted">
+              검증과 감사에 쓰는 화면입니다. 위원별 평균이 전체 평균에서 얼마나 벗어났는지 봅니다.
+            </p>
+            <JudgeTable aggregation={aggregation} />
+            <div className="sheet p-4 text-[11.5px] leading-relaxed text-muted">
+              편차 기준: 점수 폭 {formatScore(aggregation.thresholds.range)}점 또는 표준편차{" "}
+              {formatScore(aggregation.thresholds.stdev)}점 이상이면 순위표에 경고가 붙습니다.
+            </div>
+          </div>
+        ) : null}
+
+        {view === "brief" && aggregation ? (
+          <div ref={resultRef} className="scroll-mt-32 pt-3">
+            {result ? (
+              <BriefTabs
+                title={title.trim() || "해커톤 본선 심사"}
+                aggregation={aggregation}
+                analysis={result.analysis}
+                mode={result.mode}
+                model={result.model}
+                notice={result.notice}
+              />
+            ) : (
+              <div className="sheet p-8 text-center">
+                <p className="text-sm font-medium text-ink-2">브리프가 아직 없습니다.</p>
+                <p className="mx-auto mt-1 max-w-md text-[12px] leading-relaxed text-muted">
+                  입력 탭에서 클로드용 프롬프트를 복사해 claude.ai에 붙여넣고, 받은 답변을 다시 넣으면
+                  총평, 수상 사유서, 참가팀 피드백 메일 초안이 이 자리에 나타납니다.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setView("input")}
+                  className="btn btn-primary mt-4 px-4 py-2.5 text-[13px]"
+                >
+                  입력 탭으로
+                </button>
               </div>
             )}
           </div>
-        </div>
+        ) : null}
       </div>
     </div>
   );
